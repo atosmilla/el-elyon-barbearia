@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0908">
+<title>Painel | Barbearia El Elyón</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0a0908; --carvao:#13110e; --carvao2:#1c1914; --linha:#332e24; --borda:#7d7364;
+  --ouro:#f2ad2e; --ouro2:#ffd566; --texto:#f8f4ec; --suave:#bdb3a3;
+  --verde:#4cc38a; --vermelho:#f0705f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:130px}
+body{background:var(--preto);color:var(--texto);font:400 15.5px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;line-height:1.15}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border:0;border-radius:6px;cursor:pointer;background:linear-gradient(135deg,var(--ouro2),var(--ouro) 55%,#dd8a14);color:#15110a;font-weight:800;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.vazado{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1.5px rgba(242,173,46,.5)}
+.btn.mini{min-height:36px;padding:6px 12px;font-size:13px;font-weight:700}
+.btn.perigo{background:transparent;color:var(--vermelho);box-shadow:inset 0 0 0 1.5px rgba(240,112,95,.5)}
+input,select{min-height:46px;padding:9px 12px;border-radius:6px;background:var(--preto);border:1px solid var(--borda);color:var(--texto);font-size:16px;width:100%;color-scheme:dark}
+:focus-visible{outline:3px solid var(--ouro2);outline-offset:2px}
+input[aria-invalid=true]{border-color:var(--vermelho)}
+label{display:grid;gap:6px;font-size:12.5px;font-weight:600;color:var(--suave)}
+
+#login{min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 500px at 50% 30%,rgba(242,173,46,.14),transparent 65%)}
+#login form{width:min(360px,100%);background:var(--carvao);border:1px solid var(--linha);border-top:2px solid var(--ouro);border-radius:12px;padding:30px 26px;display:grid;gap:16px;text-align:center}
+#login img{width:120px;height:120px;margin:0 auto}
+#login h1{font-size:22px}
+#login p{color:var(--suave);font-size:13.5px}
+#login .erro{color:var(--vermelho)}
+
+.topo{position:sticky;top:0;z-index:10;background:rgba(10,9,8,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.wrap{width:min(1080px,100% - 28px);margin-inline:auto}
+.topo .linha1{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.marca{display:flex;align-items:center;gap:11px}
+.marca img{width:46px;height:46px}
+.marca b{font-family:Oswald,"Arial Narrow",sans-serif;font-size:17px;display:block;line-height:1.1}
+.marca small{color:var(--suave);font-size:12px}
+.topo .direita{display:flex;gap:8px}
+.abas{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.abas button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 14px;cursor:pointer;font-weight:700;color:var(--suave);white-space:nowrap}
+.abas button.ativa{color:var(--ouro2);border-color:var(--ouro)}
+main{padding:22px 0 70px}
+
+.caixa{background:var(--carvao);border:1px solid var(--linha);border-radius:12px;padding:18px}
+.caixa+.caixa,.grade2+.caixa,.grade2+.grade2,.kpis+.grade2,.caixa+.grade2{margin-top:16px}
+.caixa h2{font-size:16px;color:var(--ouro);margin-bottom:14px}
+.barra{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.barra input[type=date]{width:auto;flex:1 1 150px}
+.barra .btn.mini{min-height:46px}
+.barra .titulo{flex:1 1 100%;font-family:Oswald,"Arial Narrow",sans-serif;font-size:20px}
+.barra .titulo::first-letter{text-transform:uppercase}
+.vazio{color:var(--suave);text-align:center;padding:26px 8px}
+
+.res{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px;border-radius:10px;background:var(--carvao2);border:1px solid var(--linha);border-left:3px solid var(--ouro)}
+.res+.res{margin-top:10px}
+.res.concluido{border-left-color:var(--verde)}
+.res.cancelado,.res.faltou{border-left-color:var(--vermelho);border-left-style:dashed}
+.res .h{font-weight:800;font-size:18px;font-variant-numeric:tabular-nums;line-height:1.2}
+.res .h small{display:block;font-size:11.5px;font-weight:600;color:var(--suave)}
+.res b{display:block}
+.res .det{color:var(--suave);font-size:13.5px}
+.res .bts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(242,173,46,.15);color:var(--ouro2);margin-left:6px;vertical-align:1px}
+.tag.concluido{background:rgba(76,195,138,.15);color:var(--verde)}
+.tag.cancelado,.tag.faltou{background:rgba(240,112,95,.15);color:var(--vermelho)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:var(--carvao);border:1px solid var(--linha);border-radius:12px;padding:15px}
+.kpi small{color:var(--suave);font-size:12px;font-weight:600;display:block}
+.kpi b{font-size:clamp(19px,2.4vw,25px);font-variant-numeric:tabular-nums}
+.kpi.ouro b{color:var(--ouro2)}
+.kpi.verde b{color:var(--verde)}
+.kpi.vermelho b{color:var(--vermelho)}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grade2 .caixa+.caixa{margin-top:0}
+.colunas{display:flex;align-items:flex-end;gap:6px;height:170px}
+.colunas div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:10.5px;color:var(--suave);min-width:0}
+.colunas i{display:block;width:100%;max-width:38px;border-radius:5px 5px 0 0;background:linear-gradient(to top,#8f6f25,var(--ouro2));min-height:3px}
+.rank{display:grid;gap:12px}
+.rank div span{display:flex;justify-content:space-between;gap:10px;font-size:13.5px}
+.rank div i{display:block;height:6px;border-radius:9px;background:var(--ouro);margin-top:5px}
+.lista{display:grid;gap:8px}
+.lin{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:8px;background:var(--carvao2);border:1px solid var(--linha)}
+.lin small{color:var(--suave);display:block;font-size:12.5px}
+details.cli{border-radius:10px;background:var(--carvao2);border:1px solid var(--linha)}
+details.cli+details.cli{margin-top:10px}
+details.cli summary{padding:13px 14px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;list-style:none}
+details.cli summary::-webkit-details-marker{display:none}
+details.cli summary small{color:var(--suave);display:block;font-size:12.5px}
+details.cli .hist{padding:0 14px 14px;display:grid;gap:8px}
+.serv{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.serv small{color:var(--suave);display:block;font-size:12.5px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form .larga{grid-column:1/-1}
+.nota{color:var(--suave);font-size:12.5px;margin-top:12px}
+
+dialog{background:var(--carvao);color:var(--texto);border:1px solid var(--linha);border-top:2px solid var(--ouro);border-radius:12px;padding:22px;width:min(440px,calc(100% - 28px));margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h2{font-size:19px;margin-bottom:6px}
+dialog p{color:var(--suave);font-size:14px;margin-bottom:16px}
+dialog .acoes{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
+
+@media (max-width:760px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .grade2{grid-template-columns:1fr}
+  .marca small{display:none}
+  .abas{flex-wrap:wrap;overflow:visible}
+  .topo{position:static}
+  html{scroll-padding-top:0}
+}
+.abas button:focus-visible{outline-offset:-3px}
+.leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="login">
+  <form id="formLogin">
+    <img src="logo.svg" alt="Logo Barbearia El Elyón">
+    <h1>Área da barbearia</h1>
+    <label>Senha<input id="senha" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" aria-describedby="erroLogin"></label>
+    <button class="btn">Entrar</button>
+    <p class="erro" id="erroLogin" role="alert"></p>
+    <p>Demonstração: a senha é <b>1234</b></p>
+    <p><a href="./">← Voltar ao site</a></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <div class="topo">
+    <div class="wrap">
+      <div class="linha1">
+        <div class="marca"><img src="logo.svg" alt=""><span><b>Barbearia El Elyón</b><small>Painel do administrador</small></span></div>
+        <div class="direita">
+          <a class="btn vazado mini" href="./">Ver o site</a>
+          <button class="btn vazado mini" id="sair">Sair</button>
+        </div>
+      </div>
+      <nav class="abas" id="abas" aria-label="Seções do painel">
+        <button data-aba="agenda" class="ativa" aria-current="page">Agenda</button>
+        <button data-aba="pedidos">Todos os pedidos</button>
+        <button data-aba="clientes">Clientes</button>
+        <button data-aba="financeiro">Financeiro</button>
+        <button data-aba="ajustes">Preços e ajustes</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <h1 class="leitor">Painel da Barbearia El Elyón</h1>
+    <p class="leitor" role="status" id="contagem"></p>
+    <div data-tela="agenda">
+      <div class="barra">
+        <h2 class="titulo" id="diaTitulo" aria-live="polite"></h2>
+        <button class="btn vazado mini" data-dia="-1" aria-label="Dia anterior">←</button>
+        <input type="date" id="diaData" aria-label="Dia da agenda">
+        <button class="btn vazado mini" data-dia="1" aria-label="Próximo dia">→</button>
+        <button class="btn vazado mini" data-dia="0">Hoje</button>
+        <button class="btn mini" id="novo">+ Marcar horário</button>
+      </div>
+      <div id="listaDia"></div>
+    </div>
+
+    <div data-tela="pedidos" hidden>
+      <div class="barra">
+        <input id="busca" placeholder="Buscar por nome, telefone ou serviço" aria-label="Buscar por nome, telefone ou serviço" style="flex:2 1 220px;width:auto">
+        <select id="filtro" aria-label="Filtrar por situação" style="flex:1 1 150px;width:auto">
+          <option value="">Todos</option>
+          <option value="agendado">Agendados</option>
+          <option value="concluido">Concluídos</option>
+          <option value="faltou">Faltou</option>
+          <option value="cancelado">Cancelados</option>
+        </select>
+      </div>
+      <div id="listaPedidos"></div>
+    </div>
+
+    <div data-tela="clientes" hidden>
+      <div class="barra"><input id="buscaCli" placeholder="Buscar cliente" aria-label="Buscar cliente"></div>
+      <div id="listaClientes"></div>
+    </div>
+
+    <div data-tela="financeiro" hidden>
+      <div class="barra">
+        <select id="periodo" aria-label="Período do financeiro">
+          <option value="hoje">Hoje</option>
+          <option value="7">Últimos 7 dias</option>
+          <option value="mes" selected>Este mês</option>
+          <option value="tudo">Tudo</option>
+        </select>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="grade2" style="margin-top:16px">
+        <div class="caixa"><h2>Faturamento, últimos 7 dias</h2><div class="colunas" id="grafico"></div></div>
+        <div class="caixa"><h2>Serviços que mais rendem</h2><div class="rank" id="rankServicos"></div></div>
+      </div>
+      <div class="grade2">
+        <div class="caixa"><h2>Formas de pagamento</h2><div class="rank" id="rankPagamentos"></div></div>
+        <div class="caixa">
+          <h2>Gastos</h2>
+          <form class="form" id="formGasto">
+            <label class="larga">Com o quê<input id="gastoDesc" maxlength="80" placeholder="Lâminas, aluguel, luz..." required></label>
+            <label>Valor (R$)<input id="gastoValor" type="number" min="0.01" step="0.01" required></label>
+            <label>Data<input id="gastoData" type="date" required></label>
+            <button class="btn larga">Lançar gasto</button>
+          </form>
+          <div class="lista" id="listaGastos" style="margin-top:14px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-tela="ajustes" hidden>
+      <div class="caixa">
+        <h2>Preços dos serviços</h2>
+        <div id="listaServicos"></div>
+        <p class="nota">O preço muda no site na hora. Deixe em branco para aparecer “Consultar”.</p>
+      </div>
+      <div class="caixa">
+        <h2>Demonstração</h2>
+        <p style="color:var(--suave);font-size:14px;margin-bottom:14px">Para mostrar o painel funcionando, preencha com clientes e horários de exemplo (inventados). Depois é só limpar.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn mini" id="exemplo">Preencher com exemplos</button>
+          <button class="btn perigo mini" id="limpar">Apagar tudo</button>
+        </div>
+        <p class="nota">Nesta prévia os dados ficam guardados só neste aparelho. Na versão final, o painel é ligado a um banco de dados e recebe os horários marcados em qualquer celular.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="modal" aria-labelledby="modalTitulo" aria-describedby="modalTexto">
+  <form id="modalForm" novalidate>
+    <h2 id="modalTitulo"></h2>
+    <p id="modalTexto"></p>
+    <div id="modalCampos" class="form"></div>
+    <p class="erro" id="modalErro" role="alert" hidden></p>
+    <div class="acoes">
+      <button class="btn vazado mini" type="button" id="modalVoltar">Voltar</button>
+      <button class="btn mini" id="modalOk"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="dados.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { esc, dinheiro } = EB;
+  const PAG = ['Pix', 'Dinheiro', 'Cartão de débito', 'Cartão de crédito'];
+  const NOME_STATUS = { agendado: 'Agendado', concluido: 'Concluído', faltou: 'Faltou', cancelado: 'Cancelado' };
+  let dia = EB.agora().data;
+
+  // Senha simples, só para a demonstração. Na versão final o login é feito no servidor.
+  function entrar() {
+    $('login').hidden = true; $('app').hidden = false; desenhar();
+    document.querySelector('[data-aba].ativa').focus();
+  }
+  $('formLogin').onsubmit = e => {
+    e.preventDefault();
+    const s = $('senha'), er = $('erroLogin'); er.textContent = '';
+    if (s.value === '1234') { try { sessionStorage.setItem('elyon:admin', '1'); } catch {} s.value = ''; s.removeAttribute('aria-invalid'); entrar(); }
+    else { s.setAttribute('aria-invalid', 'true'); s.focus(); setTimeout(() => er.textContent = 'Senha errada.', 100); }
+  };
+  $('sair').onclick = () => {
+    try { sessionStorage.removeItem('elyon:admin'); } catch {}
+    $('app').hidden = true; $('login').hidden = false; $('senha').focus();
+  };
+
+  $('abas').onclick = e => {
+    const b = e.target.closest('[data-aba]'); if (!b) return;
+    document.querySelectorAll('[data-aba]').forEach(x => { x.classList.toggle('ativa', x === b); x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); });
+    document.querySelectorAll('[data-tela]').forEach(x => x.hidden = x.dataset.tela !== b.dataset.aba);
+  };
+
+  /* janela de confirmação / formulário */
+  let aoConfirmar = null;
+  function modal({ titulo, texto = '', campos = '', ok = 'Confirmar', acao }) {
+    $('modalTitulo').textContent = titulo;
+    $('modalTexto').textContent = texto; $('modalTexto').hidden = !texto;
+    $('modalCampos').innerHTML = campos;
+    $('modalOk').textContent = ok;
+    $('modalErro').hidden = true;
+    aoConfirmar = acao;
+    $('modal').showModal();
+  }
+  $('modalVoltar').onclick = () => $('modal').close();
+  $('modalForm').onsubmit = e => {
+    e.preventDefault();
+    const erro = aoConfirmar();
+    if (erro) { $('modalErro').textContent = erro; $('modalErro').hidden = false; return; }
+    $('modal').close(); desenhar();
+    if (!document.activeElement || document.activeElement === document.body) document.querySelector('[data-aba].ativa').focus();
+  };
+
+  function atualizar(id, muda) {
+    EB.gravar('reservas', EB.reservas().map(r => r.id === id ? { ...r, ...muda } : r));
+  }
+
+  function cartao(r, comData) {
+    const fone = String(r.fone || '').replace(/\D/g, '');
+    const msg = encodeURIComponent(`Oi ${r.nome}! Aqui é da Barbearia El Elyón. Passando para confirmar o seu horário ${EB.fmtData(r.data)} às ${r.hora} (${r.servico}).`);
+    const bt = (a, t, c = 'vazado') => `<button class="btn mini ${c}" data-acao="${a}" data-id="${esc(r.id)}" aria-label="${t}: ${esc(r.nome)}, ${EB.fmtData(r.data)} às ${esc(r.hora)}">${t}</button>`;
+    return `<div class="res ${esc(r.status)}">
+      <div class="h">${esc(r.hora)}<small>${comData ? EB.fmtData(r.data) : r.min + ' min'}</small></div>
+      <div>
+        <b>${esc(r.nome)}<span class="tag ${esc(r.status)}">${NOME_STATUS[r.status] || ''}</span></b>
+        <div class="det">${esc(r.servico)} · ${r.preco == null ? 'valor a definir' : dinheiro(r.preco)}${r.pagamento ? ' · ' + esc(r.pagamento) : ''}<br>${esc(r.fone || 'sem telefone')} · ${r.origem === 'site' ? 'marcou pelo site' : 'marcado no balcão'}</div>
+        <div class="bts">${r.status === 'agendado'
+          ? bt('concluir', 'Concluir', '') +
+            (fone.length >= 10 ? `<a class="btn vazado mini" target="_blank" rel="noopener" aria-label="WhatsApp: ${esc(r.nome)}, ${EB.fmtData(r.data)} às ${esc(r.hora)} (abre em nova aba)" href="https://wa.me/55${fone}?text=${msg}">WhatsApp</a>` : '') +
+            bt('faltou', 'Faltou') + bt('cancelar', 'Cancelar', 'perigo')
+          : bt('reabrir', 'Desfazer')}</div>
+      </div>
+    </div>`;
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-acao]'); if (!b) return;
+    const id = b.dataset.id, a = b.dataset.acao;
+    if (a === 'apagarGasto') {
+      const g = EB.gastos().find(x => x.id === id);
+      return modal({ titulo: 'Apagar gasto', texto: `${g.desc}, ${dinheiro(g.valor)}`, ok: 'Apagar',
+        acao: () => { EB.gravar('gastos', EB.gastos().filter(x => x.id !== id)); } });
+    }
+    const r = EB.reservas().find(x => x.id === id); if (!r) return;
+    if (a === 'concluir') modal({
+      titulo: 'Concluir atendimento', texto: `${r.nome}, ${r.servico}`, ok: 'Concluir',
+      campos: `<label>Valor cobrado (R$)<input id="mValor" type="number" min="0" step="0.01" value="${r.preco ?? ''}"></label>
+               <label>Pagamento<select id="mPag">${PAG.map(p => `<option>${p}</option>`).join('')}</select></label>`,
+      acao: () => {
+        const v = parseFloat($('mValor').value);
+        if (!(v >= 0)) return 'Escreva o valor cobrado.';
+        atualizar(id, { status: 'concluido', preco: v, pagamento: $('mPag').value });
+      }
+    });
+    if (a === 'cancelar') modal({ titulo: 'Cancelar horário', texto: `${r.nome}, ${EB.fmtData(r.data)} às ${r.hora}. O horário volta a ficar livre no site.`, ok: 'Cancelar horário',
+      acao: () => atualizar(id, { status: 'cancelado' }) });
+    if (a === 'faltou') modal({ titulo: 'Cliente faltou', texto: `${r.nome}, ${EB.fmtData(r.data)} às ${r.hora}`, ok: 'Marcar falta',
+      acao: () => atualizar(id, { status: 'faltou' }) });
+    if (a === 'reabrir') {
+      const conflito = r.status === 'cancelado' && EB.reservas().some(x => x.id !== id && x.data === r.data && x.status !== 'cancelado' &&
+        EB.paraMin(x.hora) < EB.paraMin(r.hora) + r.min && EB.paraMin(x.hora) + x.min > EB.paraMin(r.hora));
+      modal({ titulo: 'Voltar para agendado', texto: `${r.nome}, ${EB.fmtData(r.data)} às ${r.hora}`, ok: 'Voltar para agendado',
+        acao: () => conflito ? 'Outro cliente já pegou esse horário.' : atualizar(id, { status: 'agendado', pagamento: '' }) });
+    }
+  });
+
+  /* marcar pelo balcão */
+  $('novo').onclick = () => {
+    const servs = EB.servicos();
+    modal({
+      titulo: 'Marcar horário', ok: 'Marcar',
+      campos: `<label class="larga">Cliente<input id="mNome" maxlength="60"></label>
+        <label class="larga">WhatsApp (opcional)<input id="mFone" type="tel" maxlength="16"></label>
+        <label class="larga">Serviço<select id="mServ">${servs.map((s, i) => `<option value="${i}">${esc(s.nome)} (${s.min} min)</option>`).join('')}</select></label>
+        <label>Dia<input id="mData" type="date" min="${EB.agora().data}" value="${dia < EB.agora().data ? EB.agora().data : dia}"></label>
+        <label>Horário<select id="mHora"></select></label>`,
+      acao: () => {
+        const s = servs[$('mServ').value], nome = $('mNome').value.trim();
+        if (nome.length < 2) return 'Escreva o nome do cliente.';
+        if (!$('mHora').value) return 'Não tem horário livre. Escolha outro dia.';
+        const r = EB.reservar({ nome, fone: $('mFone').value.trim(), servico: s.nome, min: s.min, preco: s.preco, data: $('mData').value, hora: $('mHora').value, origem: 'balcao' });
+        if (!r) return 'Esse horário não está mais livre.';
+        dia = r.data;
+      }
+    });
+    const horas = () => {
+      const livres = $('mData').value ? EB.horarios($('mData').value, servs[$('mServ').value].min).filter(h => h.estado === 'livre') : [];
+      $('mHora').innerHTML = livres.length ? livres.map(h => `<option>${h.hora}</option>`).join('') : '<option value="">Sem horário livre</option>';
+    };
+    $('mServ').onchange = $('mData').onchange = horas; horas();
+  };
+
+  document.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => {
+    dia = b.dataset.dia === '0' ? EB.agora().data : EB.somaDias(dia, +b.dataset.dia); desenhar();
+  });
+  $('diaData').onchange = e => { if (e.target.value) { dia = e.target.value; desenhar(); } };
+  const contar = (sel, nome) => () => { desenhar(); $('contagem').textContent = `${document.querySelectorAll(sel).length} ${nome}`; };
+  $('busca').oninput = $('filtro').onchange = contar('#listaPedidos .res', 'pedidos encontrados');
+  $('buscaCli').oninput = contar('#listaClientes .cli', 'clientes encontrados');
+  $('periodo').onchange = () => desenhar();
+
+  $('formGasto').onsubmit = e => {
+    e.preventDefault();
+    EB.gravar('gastos', [...EB.gastos(), { id: EB.novoId(), desc: $('gastoDesc').value.trim(), valor: parseFloat($('gastoValor').value), data: $('gastoData').value }]);
+    $('gastoDesc').value = ''; $('gastoValor').value = ''; desenhar();
+  };
+
+  function desenharServicos() {
+    $('listaServicos').innerHTML = EB.servicos().map(s => `
+      <div class="serv"><span>${esc(s.nome)}<small>${s.min} min</small></span>
+      <input type="number" min="0" step="1" placeholder="Consultar" value="${s.preco ?? ''}" data-preco="${esc(s.id)}" aria-label="Preço de ${esc(s.nome)}"></div>`).join('');
+  }
+  $('listaServicos').onchange = e => {
+    const id = e.target.dataset.preco; if (!id) return;
+    const v = parseFloat(e.target.value);
+    EB.gravar('servicos', EB.servicos().map(s => s.id === id ? { ...s, preco: v >= 0 ? v : null } : s));
+  };
+
+  const ordem = (a, b) => (a.data + a.hora).localeCompare(b.data + b.hora);
+  const ranking = pares => {
+    const max = Math.max(...pares.map(p => p[1]), 0);
+    return pares.length ? pares.map(([n, v]) => `<div><span>${esc(n)}<b>${dinheiro(v)}</b></span><i style="width:${max ? Math.max(3, v / max * 100) : 3}%"></i></div>`).join('')
+      : '<p class="vazio">Nada por aqui ainda.</p>';
+  };
+  const somaPor = (lista, chave) => Object.entries(lista.reduce((o, r) => (o[r[chave]] = (o[r[chave]] || 0) + (r.preco || 0), o), {})).sort((a, b) => b[1] - a[1]);
+
+  function desenhar() {
+    const todas = EB.reservas().sort(ordem), hoje = EB.agora().data;
+
+    $('diaData').value = dia;
+    $('diaTitulo').textContent = EB.fmtData(dia, { weekday: 'long', day: '2-digit', month: 'long' });
+    const doDia = todas.filter(r => r.data === dia);
+    $('listaDia').innerHTML = doDia.length ? doDia.map(r => cartao(r)).join('')
+      : `<p class="vazio">${!EB.aberto(dia) ? 'No domingo a barbearia está fechada.' : 'Nenhum horário marcado nesse dia.'}</p>`;
+
+    const q = $('busca').value.trim().toLowerCase(), f = $('filtro').value;
+    const pedidos = todas.filter(r => (!f || r.status === f) && (!q || `${r.nome} ${r.fone} ${r.servico}`.toLowerCase().includes(q))).reverse();
+    $('listaPedidos').innerHTML = pedidos.length ? pedidos.map(r => cartao(r, true)).join('') : '<p class="vazio">Nenhum pedido encontrado.</p>';
+
+    const clientes = {};
+    for (const r of todas) {
+      const k = String(r.fone || '').replace(/\D/g, '') || r.nome.toLowerCase();
+      (clientes[k] ??= { nome: r.nome, fone: r.fone, lista: [] }).lista.push(r);
+    }
+    const qc = $('buscaCli').value.trim().toLowerCase();
+    const cs = Object.values(clientes).filter(c => !qc || `${c.nome} ${c.fone}`.toLowerCase().includes(qc)).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    $('listaClientes').innerHTML = cs.length ? cs.map(c => {
+      const gasto = c.lista.filter(r => r.status === 'concluido').reduce((t, r) => t + (r.preco || 0), 0);
+      return `<details class="cli"><summary>
+        <span><b>${esc(c.nome)}</b><small>${esc(c.fone || 'sem telefone')} · ${c.lista.length} ${c.lista.length > 1 ? 'horários' : 'horário'}</small></span>
+        <span style="text-align:right"><b>${dinheiro(gasto)}</b><small>já gastou</small></span></summary>
+        <div class="hist">${c.lista.slice().reverse().map(r => `<div class="lin"><span>${esc(r.servico)}<small>${EB.fmtData(r.data)} às ${esc(r.hora)}</small></span><span class="tag ${esc(r.status)}">${NOME_STATUS[r.status] || ''}</span></div>`).join('')}</div>
+      </details>`;
+    }).join('') : '<p class="vazio">Os clientes aparecem aqui conforme marcam horário.</p>';
+
+    const p = $('periodo').value;
+    const dentro = d => p === 'tudo' || (p === 'hoje' ? d === hoje : p === '7' ? d > EB.somaDias(hoje, -7) && d <= hoje : d.slice(0, 7) === hoje.slice(0, 7));
+    const feitas = todas.filter(r => r.status === 'concluido' && dentro(r.data));
+    const fat = feitas.reduce((t, r) => t + (r.preco || 0), 0);
+    const prev = todas.filter(r => r.status === 'agendado' && r.data >= hoje).reduce((t, r) => t + (r.preco || 0), 0);
+    const gs = EB.gastos().filter(g => dentro(g.data)).sort((a, b) => b.data.localeCompare(a.data));
+    const gt = gs.reduce((t, g) => t + g.valor, 0);
+    $('kpis').innerHTML = [
+      ['ouro', 'Faturamento', dinheiro(fat)],
+      ['vermelho', 'Gastos', dinheiro(gt)],
+      [fat - gt < 0 ? 'vermelho' : 'verde', 'Lucro', dinheiro(fat - gt)],
+      ['', 'A receber (agendados)', dinheiro(prev)],
+      ['', 'Atendimentos', feitas.length],
+      ['', 'Ticket médio', dinheiro(feitas.length ? fat / feitas.length : 0)],
+      ['', 'Faltas', todas.filter(r => r.status === 'faltou' && dentro(r.data)).length],
+      ['', 'Cancelados', todas.filter(r => r.status === 'cancelado' && dentro(r.data)).length],
+    ].map(([c, t, v]) => `<div class="kpi ${c}"><small>${t}</small><b>${v}</b></div>`).join('');
+
+    const dias7 = [...Array(7)].map((_, i) => EB.somaDias(hoje, i - 6));
+    const vals = dias7.map(d => todas.filter(r => r.status === 'concluido' && r.data === d).reduce((t, r) => t + (r.preco || 0), 0));
+    const max = Math.max(...vals, 1);
+    $('grafico').innerHTML = dias7.map((d, i) => `<div title="${EB.fmtData(d)}: ${dinheiro(vals[i])}"><span class="leitor">${EB.fmtData(d)}: ${dinheiro(vals[i])}</span>
+      <span aria-hidden="true">${vals[i] ? Math.round(vals[i]) : ''}</span><i style="height:${vals[i] / max * 75}%"></i><span aria-hidden="true">${EB.fmtData(d, { weekday: 'short' }).replace('.', '')}</span></div>`).join('');
+    $('rankServicos').innerHTML = ranking(somaPor(feitas, 'servico').slice(0, 6));
+    $('rankPagamentos').innerHTML = ranking(somaPor(feitas, 'pagamento'));
+    $('listaGastos').innerHTML = gs.map(g => `<div class="lin"><span>${esc(g.desc)}<small>${EB.fmtData(g.data)} · ${dinheiro(g.valor)}</small></span>
+      <button class="btn perigo mini" data-acao="apagarGasto" data-id="${esc(g.id)}" aria-label="Apagar gasto: ${esc(g.desc)}">Apagar</button></div>`).join('');
+    if (!$('gastoData').value) $('gastoData').value = hoje;
+
+    desenharServicos();
+  }
+
+  $('exemplo').onclick = () => modal({
+    titulo: 'Preencher com exemplos', texto: 'Os dados que estão no painel agora serão trocados por clientes inventados.', ok: 'Preencher',
+    acao: () => {
+      const hoje = EB.agora().data;
+      const nomes = ['Lucas', 'Gabriel', 'Matheus', 'Rafael', 'Bruno', 'Felipe', 'João', 'Pedro', 'Thiago', 'Diego', 'Caio', 'André'];
+      const servs = [['Corte degradê', 30, 40], ['Corte e barba', 60, 70], ['Corte e sobrancelha', 30, 50], ['Corte degradê', 30, 40]];
+      const horas = ['09:00', '10:30', '14:00', '15:30', '17:00', '18:30'];
+      const rs = []; let n = 0;
+      for (let k = -9; k <= 3; k++) {
+        const d = EB.somaDias(hoje, k); if (!EB.aberto(d)) continue;
+        horas.forEach((h, i) => {
+          if ((i + k + 12) % 3 === 0) return;
+          const [servico, min, preco] = servs[n % servs.length], c = n % nomes.length;
+          const status = k < 0 ? (n % 11 === 5 ? 'faltou' : 'concluido') : 'agendado';
+          rs.push({ id: EB.novoId() + n, nome: nomes[c] + ' (exemplo)', fone: `(00) 00000-${String(1000 + c)}`, servico, min, preco, data: d, hora: h,
+            status, pagamento: status === 'concluido' ? PAG[n % 4] : '', origem: n % 4 ? 'site' : 'balcao', criado: Date.now() });
+          n++;
+        });
+      }
+      EB.gravar('reservas', rs);
+      EB.gravar('gastos', [
+        { id: EB.novoId() + 'a', desc: 'Lâminas e produtos (exemplo)', valor: 180, data: EB.somaDias(hoje, -5) },
+        { id: EB.novoId() + 'b', desc: 'Conta de luz (exemplo)', valor: 240, data: EB.somaDias(hoje, -2) },
+      ]);
+    }
+  });
+  $('limpar').onclick = () => modal({
+    titulo: 'Apagar tudo', texto: 'Apaga todos os horários e gastos guardados neste aparelho. Não dá para desfazer.', ok: 'Apagar tudo',
+    acao: () => { EB.gravar('reservas', []); EB.gravar('gastos', []); }
+  });
+
+  addEventListener('storage', () => { if (!$('app').hidden) desenhar(); });
+  let logado = false; try { logado = sessionStorage.getItem('elyon:admin') === '1'; } catch {}
+  if (logado) entrar();
+})();
+</script>
+</body>
+</html>

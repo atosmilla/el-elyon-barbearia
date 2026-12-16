@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0908">
+<title>Barbearia El Elyón | Agende seu horário em Itajuba, Barra Velha</title>
+<meta name="description" content="Barbearia e conveniência El Elyón, na Av. Itajuba, 3394, Barra Velha - SC. Escolha o serviço e marque seu horário online, de segunda a sábado.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#0a0908; --painel:#13110e; --painel2:#1c1914; --linha:#332e24; --borda:#7d7364;
+  --ouro:#f2ad2e; --ouro2:#ffd566; --brasa:#ff6a3d; --texto:#f8f4ec; --suave:#bdb3a3;
+  --serifa:Oswald,"Arial Narrow",Impact,sans-serif;
+  --script:"Kaushan Script","Brush Script MT",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--noite);color:var(--texto);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serifa);line-height:1.12;font-weight:600}
+:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:12px;top:-80px;z-index:50;background:var(--ouro2);color:#14100a;padding:10px 16px;border-radius:999px;font-weight:600}
+.pular:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solido{background:rgba(10,9,8,.95);backdrop-filter:blur(10px);border-color:var(--linha)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:52px;height:52px}
+.marca b{font-family:var(--serifa);font-size:25px;letter-spacing:.1em;display:block;line-height:1;color:var(--ouro2)}
+.marca small{display:block;font-size:10px;letter-spacing:.26em;color:var(--suave);margin-top:5px}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15.5px}
+nav a:not(.btn):hover{color:var(--ouro2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 28px;border:0;border-radius:999px;cursor:pointer;background:linear-gradient(115deg,var(--ouro2),var(--ouro) 60%,#dd8a14);color:#14100a;font-weight:600;text-decoration:none;transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn.vazado{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1.5px var(--ouro)}
+nav .btn{min-height:44px;padding:8px 20px}
+
+/* capa: o letreiro deles, painel preto com as luminárias acesas por cima */
+.capa{position:relative;min-height:100svh;display:flex;align-items:center;text-align:center;overflow:hidden;isolation:isolate}
+.capa::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:
+    radial-gradient(34% 58% at 18% -6%,rgba(255,213,102,.17),transparent 70%),
+    radial-gradient(34% 66% at 50% -10%,rgba(255,213,102,.22),transparent 70%),
+    radial-gradient(34% 58% at 82% -6%,rgba(255,213,102,.17),transparent 70%),
+    radial-gradient(70% 45% at 50% 108%,rgba(255,106,61,.13),transparent 70%)}
+.capa .wrap{padding:114px 0 68px;display:flex;flex-direction:column;align-items:center}
+.capa .emblema{width:clamp(160px,21vw,220px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 90px rgba(242,173,46,.38)}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:8px 18px;border-radius:999px;background:var(--painel);border:1px solid var(--linha);font-size:14.5px}
+.status i{width:10px;height:10px;border-radius:50%;background:#8b8f99;flex:none}
+.status.aberto i{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+.capa h1{font-size:clamp(40px,7vw,86px);margin:20px 0 18px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.capa h1 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--ouro2);line-height:1.2;margin-top:6px;text-shadow:0 0 34px rgba(242,173,46,.55)}
+.capa p{font-size:clamp(17px,2vw,20px);max-width:580px;color:#ded5c6}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;justify-content:center}
+.nota{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:15px;color:var(--suave);text-align:left}
+.nota b{font-family:var(--serifa);font-size:40px;color:var(--texto);line-height:1}
+.estrelas{color:var(--ouro);letter-spacing:3px}
+
+.led{height:1px;background:linear-gradient(90deg,transparent,var(--ouro2) 30%,#fff 50%,var(--ouro2) 70%,transparent);box-shadow:0 0 18px 2px rgba(255,213,102,.35)}
+
+section{padding:92px 0}
+.olho{font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--brasa);margin-bottom:12px}
+h2{font-size:clamp(31px,4.6vw,50px);margin-bottom:14px}
+.lead{color:var(--suave);max-width:580px}
+.cab{text-align:center}
+.cab .lead{margin-inline:auto}
+
+/* agendamento */
+#agendar{background:radial-gradient(800px 420px at 50% 0,rgba(242,173,46,.09),transparent 70%)}
+.agenda{margin:38px auto 0;max-width:860px;background:var(--painel);border:1px solid var(--linha);border-radius:26px;padding:clamp(18px,4vw,38px)}
+.passo{border:0;min-width:0}
+.passo+.passo{margin-top:30px;padding-top:28px;border-top:1px solid var(--linha)}
+.passo h3{display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:16px}
+.passo h3 span.n{font:600 15px Manrope,sans-serif;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--ouro);color:var(--ouro2);flex:none}
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grupo{grid-column:1/-1;font:600 12.5px Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--suave);margin-top:10px}
+.grupo:first-child{margin-top:0}
+.op,.dia,.hora{background:var(--painel2);border:1px solid var(--borda);cursor:pointer;transition:border-color .15s,background .15s}
+.op{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:60px;border-radius:14px}
+.op:hover,.dia:hover,.hora:not(:disabled):hover{border-color:var(--ouro2)}
+.op b{display:block;font-size:15.5px;font-weight:500;line-height:1.25}
+.op small{display:block;color:var(--suave);font-size:13px}
+.op .preco{font-weight:600;font-size:14px;color:var(--ouro2);white-space:nowrap}
+.op[aria-pressed=true],.dia[aria-pressed=true],.hora[aria-pressed=true]{background:linear-gradient(115deg,var(--ouro2),var(--ouro));border-color:var(--ouro2);color:#14100a;box-shadow:inset 0 0 0 1.5px #14100a}
+.op[aria-pressed=true] small,.op[aria-pressed=true] .preco,.dia[aria-pressed=true] small{color:#3a2905}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:6px 6px 10px;margin:-6px -6px 0;scrollbar-width:thin;scrollbar-color:var(--borda) transparent}
+.dia{flex:none;width:78px;padding:10px 0;border-radius:39px;text-align:center;line-height:1.25}
+.dia small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.dia b{font-size:23px;font-weight:600;display:block}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.hora{min-height:48px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
+.hora:disabled{opacity:.3;border-color:var(--linha);cursor:not-allowed;text-decoration:line-through}
+.aviso{color:var(--suave);font-size:14.5px;margin-top:8px}
+.aviso:empty{margin:0}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.campos label{display:grid;gap:7px;font-size:14px;font-weight:500;color:var(--suave)}
+.campos input{width:100%;min-height:52px;padding:10px 16px;border-radius:14px;background:var(--noite);border:1px solid var(--borda);color:var(--texto);font-size:16px}
+.campos input::placeholder{color:#9a9588}
+.campos input[aria-invalid=true]{border-color:#ff9d8a}
+.resumo{margin:20px 0;padding:14px 18px;border-radius:14px;background:var(--noite);border:1px dashed var(--ouro);font-size:15.5px}
+.erro{color:#ff9d8a;font-size:14.5px}
+.erro:not(:empty){margin-top:12px}
+.agenda .btn.cheio{width:100%}
+.pronto{text-align:center;padding:12px 0}
+.pronto .ok{width:74px;height:74px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:36px;background:linear-gradient(115deg,var(--ouro2),var(--ouro));color:#14100a}
+.pronto h3{font-size:28px;margin-bottom:8px}
+.pronto p{color:#ded5c6}
+
+/* serviços */
+.tabela{margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+.coluna{background:var(--painel);border:1px solid var(--linha);border-radius:22px;border-top:3px solid var(--ouro);padding:26px 22px 14px}
+.coluna h3{font-size:22px;color:var(--ouro2);text-align:center;margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0;border-top:1px solid var(--linha)}
+.item b{display:block;font-size:15.5px;font-weight:500;line-height:1.3}
+.item small{color:var(--suave);font-size:13.5px}
+.item button{flex:none;min-height:40px;padding:6px 15px;border-radius:999px;background:transparent;border:1px solid var(--ouro);color:var(--ouro2);font-weight:600;font-size:13.5px;cursor:pointer}
+.item button:hover{background:var(--ouro);color:#14100a}
+
+/* clube */
+.clube{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center;padding:clamp(28px,5vw,58px);border-radius:30px;border:1px solid var(--ouro);background:radial-gradient(600px 380px at 90% 10%,rgba(242,173,46,.2),transparent 70%),var(--painel)}
+.clube h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--ouro2)}
+.clube p.txt{color:#ded5c6;max-width:520px}
+.clube .acoes{justify-content:flex-start}
+.clube ul{list-style:none;display:grid;gap:12px}
+.clube li{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--noite);border:1px solid var(--linha)}
+.clube li b{font-size:25px;min-width:38px;text-align:center;line-height:1;font-weight:400}
+.outlet{margin-top:18px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px clamp(22px,4vw,38px);border-radius:22px;background:var(--painel);border:1px solid var(--linha)}
+.outlet h3{font-size:22px}
+.outlet p{color:var(--suave);font-size:15.5px}
+
+.cards{margin-top:38px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:26px 24px}
+.card blockquote{margin:12px 0 18px;color:#e6e1d5}
+.card small{color:var(--suave);font-weight:500}
+
+.local{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.info{background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:28px}
+.info h3{font-size:20px;color:var(--ouro2);margin:26px 0 8px}
+.info h3:first-child{margin-top:0}
+.info dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:15.5px}
+.info dt{color:var(--suave)}
+.info dd{text-align:right;font-variant-numeric:tabular-nums}
+.info .acoes{margin-top:26px;justify-content:flex-start}
+.mapa{border:1px solid var(--linha);border-radius:22px;overflow:hidden;min-height:340px;background:var(--painel)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.55) contrast(1.05)}
+
+footer{border-top:1px solid var(--linha);padding:44px 0 36px;text-align:center;color:var(--suave);font-size:14.5px}
+footer img{width:96px;height:96px;margin:0 auto 16px;display:block}
+footer .lema{font-family:var(--script);font-size:25px;color:var(--ouro2);margin-bottom:8px}
+footer nav{justify-content:center;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+footer nav a{padding:8px 2px}
+footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--ouro2);font-weight:500}
+.previa{margin:12px auto 0;font-size:13px;max-width:560px}
+
+@media (max-width:920px){
+  header nav a:not(.btn){display:none}
+  .tabela,.cards,.local,.clube{grid-template-columns:1fr}
+  .tabela{max-width:520px;margin-inline:auto}
+  section{padding:66px 0}
+  .capa::before,.capa::after{opacity:.6}
+}
+@media (max-width:560px){
+  .opcoes,.campos{grid-template-columns:1fr}
+  .marca img{width:44px;height:44px}
+  .marca b{font-size:21px}.marca small{display:none}
+  nav .btn{padding:8px 16px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<a class="pular" href="#agendar">Pular para o agendamento</a>
+
+<header id="cabecalho">
+  <div class="wrap topo">
+    <a class="marca" href="#inicio">
+      <img src="logo.svg" alt="">
+      <span><b>EL ELYÓN</b><small>BARBEARIA &amp; CONVENIÊNCIA</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#clube">Conveniência</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#local">Onde estamos</a>
+      <a class="btn" href="#agendar">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="capa" id="inicio">
+  <div class="wrap">
+    <img class="emblema" src="logo.svg" alt="" width="210" height="210">
+    <div class="status" id="status"><i aria-hidden="true"></i><span>Segunda a sábado, das 09:00 às 20:00</span></div>
+    <h1>Seu estilo, seu momento, <em>sua experiência</em></h1>
+    <p>Barbearia e conveniência no mesmo lugar, na Av. Itajuba, em Barra Velha. Escolha o horário e marque em menos de um minuto, sem baixar aplicativo e sem esperar resposta no WhatsApp.</p>
+    <div class="acoes">
+      <a class="btn" href="#agendar">Marcar meu horário</a>
+      <a class="btn vazado" href="#clube">Conhecer a conveniência</a>
+    </div>
+    <div class="nota"><b>4,9</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><br>de 5 estrelas, 32 avaliações no Google</span></div>
+  </div>
+</div>
+
+<div class="led" aria-hidden="true"></div>
+
+<section id="agendar" aria-labelledby="t-agendar">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Agendamento online</p>
+      <h2 id="t-agendar">Marque o seu horário</h2>
+      <p class="lead">Escolha o serviço, o dia e o horário. Só isso.</p>
+    </div>
+    <div class="agenda">
+      <form id="form" novalidate>
+        <div class="passo" role="group" aria-labelledby="t-p1">
+          <h3 id="t-p1"><span class="n" aria-hidden="true">1</span>Escolha o serviço</h3>
+          <div class="opcoes" id="opcoes"></div>
+        </div>
+        <div class="passo" id="passoDia" role="group" aria-labelledby="t-p2">
+          <h3 id="t-p2"><span class="n" aria-hidden="true">2</span>Escolha o dia</h3>
+          <div class="dias" id="dias"></div>
+        </div>
+        <div class="passo" role="group" aria-labelledby="t-p3">
+          <h3 id="t-p3"><span class="n" aria-hidden="true">3</span>Escolha o horário</h3>
+          <div class="horas" id="horas"></div>
+          <p class="aviso" id="semHoras" role="status"></p>
+        </div>
+        <div class="passo" id="passoDados" role="group" aria-labelledby="t-p4">
+          <h3 id="t-p4"><span class="n" aria-hidden="true">4</span>Seus dados</h3>
+          <div class="campos">
+            <label>Nome<input id="nome" autocomplete="name" maxlength="60" required></label>
+            <label>WhatsApp com DDD<input id="fone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" required placeholder="(47) 90000-0000"></label>
+          </div>
+          <div class="resumo" id="resumo" role="status"></div>
+          <button class="btn cheio">Confirmar horário</button>
+          <p class="erro" id="erro" role="alert"></p>
+        </div>
+      </form>
+      <div class="pronto" id="pronto" hidden>
+        <div class="ok" aria-hidden="true">✓</div>
+        <h3 id="prontoTitulo" tabindex="-1">Horário marcado!</h3>
+        <p id="prontoTexto"></p>
+        <div class="acoes">
+          <a class="btn" id="prontoWhats" target="_blank" rel="noopener">Avisar no WhatsApp<span class="leitor"> (abre em nova aba)</span></a>
+          <button class="btn vazado" id="outro" type="button">Marcar outro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" aria-labelledby="t-servicos">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Na cadeira</p>
+      <h2 id="t-servicos">Serviços</h2>
+      <p class="lead">Do degradê ao social, da barba ao pezinho. Para você e para o seu filho.</p>
+    </div>
+    <div class="tabela" id="tabela"></div>
+  </div>
+</section>
+
+<section id="clube" aria-labelledby="t-clube" style="padding-top:10px">
+  <div class="wrap">
+    <div class="clube">
+      <div>
+        <p class="olho">No mesmo lugar</p>
+        <h2 id="t-clube">Corta o cabelo e <em>já leva o resto</em></h2>
+        <p class="txt">A El Elyón também é conveniência. Toma alguma coisa enquanto espera, ou passa para garantir o gelo e o carvão do churrasco.</p>
+        <div class="acoes">
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi!%20Vi%20o%20site%20e%20queria%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto%20na%20conveni%C3%AAncia.">Perguntar se tem<span class="leitor"> (abre o WhatsApp em nova aba)</span></a>
+        </div>
+      </div>
+      <ul>
+        <li><b aria-hidden="true">🥃</b>Bebidas</li>
+        <li><b aria-hidden="true">🧊</b>Gelo</li>
+        <li><b aria-hidden="true">🔥</b>Carvão</li>
+        <li><b aria-hidden="true">💨</b>Tabacaria</li>
+        <li><b aria-hidden="true">🛒</b>Mercearia</li>
+      </ul>
+    </div>
+    <div class="outlet">
+      <div>
+        <h3>Acompanhe a El Elyón</h3>
+        <p>Os cortes, os antes e depois e as novidades da casa estão no Instagram.</p>
+      </div>
+      <a class="btn vazado" target="_blank" rel="noopener" href="https://www.instagram.com/barbearia_el.elyon/">Ver no Instagram<span class="leitor"> (abre em nova aba)</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" aria-labelledby="t-avaliacoes">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">4,9 no Google</p>
+      <h2 id="t-avaliacoes">Quem senta aqui, recomenda</h2>
+    </div>
+    <div class="cards">
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Não foi só um corte de cabelo, foi uma experiência diferenciada do início ao fim.”</blockquote><figcaption><small>Felipe Gomes, no Google</small></figcaption></figure>
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Lugar aconchegante e trabalho perfeito em cada detalhe. A Aline é uma profissional incrível e experiente.”</blockquote><figcaption><small>Luciana Silva, no Google</small></figcaption></figure>
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Cortes perfeitos. A conveniência tem tudo que precisamos. Lugar excelente.”</blockquote><figcaption><small>Caroline Ádila, no Google</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="local" aria-labelledby="t-local">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Chega mais</p>
+      <h2 id="t-local">Onde estamos</h2>
+    </div>
+    <div class="local">
+      <div class="info">
+        <h3>Endereço</h3>
+        <p>Av. Itajuba, 3394, Itajuba<br>Barra Velha - SC, 88390-000</p>
+        <h3>Horários</h3>
+        <dl>
+          <dt>Segunda a sábado</dt><dd>09:00 às 20:00</dd>
+          <dt>Domingo</dt><dd>Fechado</dd>
+        </dl>
+        <h3>Contato</h3>
+        <p>(47) 93383-5556<br>@barbearia_el.elyon</p>
+        <div class="acoes">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-26.7086456,-48.6829391">Traçar rota<span class="leitor"> (abre em nova aba)</span></a>
+          <a class="btn vazado" target="_blank" rel="noopener" href="https://wa.me/5547933835556">WhatsApp<span class="leitor"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa com a localização da Barbearia El Elyón" loading="lazy" src="https://www.google.com/maps?q=-26.7086456,-48.6829391&z=17&hl=pt-BR&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.svg" alt="">
+    <p class="lema">Seu estilo, seu momento, sua experiência</p>
+    <p>Barbearia &amp; Conveniência El Elyón · Av. Itajuba, 3394, Barra Velha - SC</p>
+    <nav aria-label="Rodapé">
+      <a href="#servicos">Serviços</a><a href="#clube">Conveniência</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a>
+    </nav>
+    <a class="painel" href="admin.html">Área da barbearia</a>
+    <p class="previa">Versão prévia: modelo de site feito para apresentar à Barbearia El Elyón. Não é o site oficial, e os agendamentos feitos aqui são de demonstração.</p>
+  </div>
+</footer>
+
+<script src="dados.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const { esc } = EB;
+  let servicos = EB.servicos();
+  let sel = { servico: servicos[0], data: null, hora: null };
+
+  const preco = s => s.preco == null ? 'Consultar' : EB.dinheiro(s.preco);
+  const grupos = () => [...new Set(servicos.map(s => s.grupo))];
+  const marcar = (caixa, attr, valor) => caixa.querySelectorAll(`[data-${attr}]`)
+    .forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === valor));
+
+  function datas() {
+    const out = []; let d = EB.agora().data;
+    while (out.length < 14) { if (EB.aberto(d)) out.push(d); d = EB.somaDias(d, 1); }
+    return out;
+  }
+
+  function desenharServicos() {
+    $('opcoes').innerHTML = grupos().map(g => `<h4 class="grupo">${esc(g)}</h4>` +
+      servicos.filter(s => s.grupo === g).map(s => `
+        <button type="button" class="op" data-id="${esc(s.id)}" aria-pressed="${s.id === sel.servico.id}">
+          <span><b>${esc(s.nome)}</b><small>${s.min} min</small></span><span class="preco">${preco(s)}</span>
+        </button>`).join('')).join('');
+    $('tabela').innerHTML = grupos().map(g => `<div class="coluna"><h3>${esc(g)}</h3>${
+      servicos.filter(s => s.grupo === g).map(s => `
+        <div class="item"><span><b>${esc(s.nome)}</b><small>${s.min} min · ${preco(s)}</small></span>
+        <button type="button" data-id="${esc(s.id)}" aria-label="Agendar ${esc(s.nome)}">Agendar</button></div>`).join('')}</div>`).join('');
+  }
+
+  function desenharDias() {
+    const hoje = EB.agora().data;
+    $('dias').innerHTML = datas().map(d => `
+      <button type="button" class="dia" data-d="${d}" aria-pressed="${d === sel.data}">
+        <small>${d === hoje ? 'hoje' : EB.fmtData(d, { weekday: 'short' }).replace('.', '')}</small>
+        <b>${d.slice(8)}</b><small>${EB.fmtData(d, { month: 'short' }).replace('.', '')}</small>
+      </button>`).join('');
+  }
+
+  // Só redesenha quando algo mudou, para não tirar o foco de quem navega pelo teclado.
+  let horasAntes = '';
+  function desenharHoras() {
+    const hs = EB.horarios(sel.data, sel.servico.min);
+    if (!hs.some(h => h.hora === sel.hora && h.estado === 'livre')) sel.hora = null;
+    const chave = sel.data + JSON.stringify(hs);
+    if (chave !== horasAntes) {
+      horasAntes = chave;
+      const focado = $('horas').contains(document.activeElement) && document.activeElement.dataset.h;
+      $('horas').innerHTML = hs.map(h => `
+        <button type="button" class="hora" data-h="${h.hora}" ${h.estado === 'livre' ? '' : 'disabled'}>${h.hora}</button>`).join('');
+      if (focado) ($('horas').querySelector(`[data-h="${focado}"]:not(:disabled)`) ||
+        $('horas').querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
+      $('semHoras').textContent = hs.some(h => h.estado === 'livre') ? '' : 'Não tem mais horário livre nesse dia. Escolha outro dia.';
+    }
+    marcar($('horas'), 'h', sel.hora);
+    resumo();
+  }
+
+  let resumoAntes = '';
+  function resumo() {
+    const html = sel.hora
+      ? `<b>${esc(sel.servico.nome)}</b><br>${EB.fmtData(sel.data, { weekday: 'long', day: '2-digit', month: 'long' })}, às <b>${sel.hora}</b> · ${preco(sel.servico)}`
+      : 'Escolha um horário acima.';
+    if (html !== resumoAntes) $('resumo').innerHTML = resumoAntes = html;
+  }
+
+  function escolherServico(id) {
+    sel.servico = servicos.find(s => s.id === id);
+    marcar($('opcoes'), 'id', id); desenharHoras();
+  }
+
+  $('opcoes').onclick = e => { const b = e.target.closest('[data-id]'); if (b) escolherServico(b.dataset.id); };
+  $('tabela').onclick = e => {
+    const b = e.target.closest('[data-id]'); if (!b) return;
+    $('outro').click(); escolherServico(b.dataset.id);
+    $('passoDia').scrollIntoView({ block: 'center' });
+    $('dias').querySelector('[aria-pressed=true]')?.focus({ preventScroll: true });
+  };
+  $('dias').onclick = e => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    sel.data = b.dataset.d; marcar($('dias'), 'd', sel.data); desenharHoras();
+  };
+  $('horas').onclick = e => {
+    const b = e.target.closest('[data-h]'); if (!b || b.disabled) return;
+    sel.hora = b.dataset.h; desenharHoras();
+    $('passoDados').scrollIntoView({ block: 'nearest' });
+  };
+
+  $('fone').oninput = e => {
+    let n = e.target.value.replace(/\D/g, '');
+    if (n.length > 11 && n.startsWith('55')) n = n.slice(2);
+    n = n.slice(0, 11);
+    e.target.value = n.length > 6 ? `(${n.slice(0, 2)}) ${n.slice(2, n.length - 4)}-${n.slice(-4)}`
+      : n.length > 2 ? `(${n.slice(0, 2)}) ${n.slice(2)}` : n;
+  };
+
+  const erro = (t, campo) => {
+    ['nome', 'fone'].forEach(id => {
+      $(id).setAttribute('aria-invalid', $(id) === campo);
+      $(id) === campo ? $(id).setAttribute('aria-describedby', 'erro') : $(id).removeAttribute('aria-describedby');
+    });
+    $('erro').textContent = t;
+    campo?.focus();
+  };
+  $('form').onsubmit = e => {
+    e.preventDefault(); erro('');
+    const nome = $('nome').value.trim(), fone = $('fone').value;
+    if (!sel.hora) return erro('Escolha um horário livre.', $('horas').querySelector('button:not(:disabled)'));
+    if (nome.length < 2) return erro('Escreva o seu nome.', $('nome'));
+    if (fone.replace(/\D/g, '').length < 10) return erro('Escreva o seu WhatsApp com DDD.', $('fone'));
+    const s = sel.servico;
+    const r = EB.reservar({ nome, fone, servico: s.nome, min: s.min, preco: s.preco, data: sel.data, hora: sel.hora, origem: 'site' });
+    if (!r) { desenharHoras(); return erro('Não deu para marcar esse horário. Escolha outro.'); }
+    const quando = `${EB.fmtData(r.data, { weekday: 'long', day: '2-digit', month: 'long' })}, às ${r.hora}`;
+    $('prontoTexto').textContent = `${nome}, te esperamos ${quando} para ${s.nome}.`;
+    $('prontoWhats').href = `https://wa.me/${EB.WHATS}?text=` +
+      encodeURIComponent(`Oi! Marquei um horário pelo site.\n\nNome: ${nome}\nServiço: ${s.nome}\nQuando: ${quando}`);
+    $('form').hidden = true; $('pronto').hidden = false;
+    $('agendar').scrollIntoView();
+    $('prontoTitulo').focus({ preventScroll: true });
+  };
+
+  $('outro').onclick = () => {
+    const estavaPronto = !$('pronto').hidden;
+    $('form').hidden = false; $('pronto').hidden = true; sel.hora = null; erro(''); desenharHoras();
+    if (estavaPronto) $('opcoes').querySelector('[aria-pressed=true]')?.focus();
+  };
+
+  function status() {
+    const t = EB.agora(), [abre, fecha] = EB.PERIODOS[0];
+    let txt, ok = false;
+    if (EB.aberto(t.data) && t.min >= EB.paraMin(abre) && t.min < EB.paraMin(fecha)) { ok = true; txt = `Aberto agora, até as ${fecha}`; }
+    else if (EB.aberto(t.data) && t.min < EB.paraMin(abre)) txt = `Fechado agora, abre às ${abre}`;
+    else {
+      let d = EB.somaDias(t.data, 1), n = 1;
+      while (!EB.aberto(d)) { d = EB.somaDias(d, 1); n++; }
+      txt = `Fechado agora, abre ${n === 1 ? 'amanhã' : EB.fmtData(d, { weekday: 'long' })} às ${abre}`;
+    }
+    $('status').classList.toggle('aberto', ok);
+    $('status').querySelector('span').textContent = txt;
+  }
+
+  sel.data = datas().find(d => EB.horarios(d, 30).some(h => h.estado === 'livre')) || datas()[0];
+  desenharServicos(); desenharDias(); desenharHoras(); status();
+  setInterval(() => { status(); desenharHoras(); }, 60000);
+  addEventListener('storage', () => {
+    servicos = EB.servicos();
+    sel.servico = servicos.find(s => s.id === sel.servico.id) || servicos[0];
+    desenharServicos(); desenharHoras();
+  });
+
+  const cab = $('cabecalho');
+  const rolar = () => cab.classList.toggle('solido', scrollY > 30);
+  addEventListener('scroll', rolar, { passive: true }); rolar();
+})();
+</script>
+</body>
+</html>
