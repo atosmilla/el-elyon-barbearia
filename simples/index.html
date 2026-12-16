@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0908">
+<title>Barbearia El Elyón | Barbearia e conveniência em Itajuba, Barra Velha</title>
+<meta name="description" content="Barbearia e conveniência El Elyón, na Av. Itajuba, 3394, Barra Velha - SC. Cortes, barba e conveniência, de segunda a sábado. Fale com a gente no WhatsApp.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#0c0b09; --painel:#14120f; --painel2:#1b1814; --linha:#37312a; --borda:#80766a;
+  --ouro:#f2ad2e; --ouro2:#ffc94d; --brasa:#ff6a3d; --texto:#f4efe4; --suave:#bdb3a3; --tinta:#15100a;
+  --serifa:Oswald,"Arial Narrow",Impact,sans-serif;
+  --script:"Kaushan Script","Brush Script MT",cursive;
+  --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--noite);color:var(--texto);font:400 17px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serifa);line-height:1.06;font-weight:600}
+:focus-visible{outline:3px solid var(--ouro2);outline-offset:3px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:fixed;left:12px;top:-80px;z-index:50;background:var(--ouro2);color:var(--tinta);padding:10px 16px;border-radius:var(--r);font-weight:700}
+.pular:focus{top:12px}
+
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solido{background:var(--noite);border-color:var(--linha)}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:50px;height:50px}
+.marca b{font-family:var(--serifa);font-size:25px;letter-spacing:.06em;display:block;line-height:1;color:var(--texto)}
+.marca small{display:block;font-size:10px;letter-spacing:.22em;color:var(--suave);margin-top:6px}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-weight:600;font-size:14.5px}
+nav a:not(.btn):hover{color:var(--ouro2);text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 26px;border:2px solid var(--ouro);border-radius:var(--r);cursor:pointer;background:var(--ouro);color:var(--tinta);font-weight:700;font-size:15px;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:var(--ouro2);border-color:var(--ouro2);transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.btn:active{transform:translate(4px,4px);box-shadow:none}
+.btn.vazado{background:transparent;color:var(--texto);box-shadow:none}
+.btn.vazado:hover{background:var(--ouro);border-color:var(--ouro);color:var(--tinta);transform:none}
+nav .btn{min-height:44px;padding:8px 18px;font-size:13.5px}
+
+/* capa: texto à esquerda, letreiro da loja à direita */
+.capa{display:flex;align-items:center;min-height:min(100svh,900px);background:
+  linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/100% 7px,var(--noite)}
+.capa .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;padding:122px 0 70px}
+.onde{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brasa)}
+.onde::before{content:"";width:46px;height:2px;background:currentColor}
+.capa h1{font-size:clamp(46px,7.2vw,98px);margin:22px 0 24px;font-weight:700;text-transform:uppercase;line-height:.95}
+.capa h1 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--ouro);font-size:.82em;line-height:1.15;margin-top:12px;transform:rotate(-2.5deg);transform-origin:left}
+.capa p.txt{font-size:clamp(17px,1.6vw,19px);max-width:540px;color:#d8cebe}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.letreiro{position:relative;background:var(--painel);border:1px solid var(--linha);border-radius:6px;padding:34px 28px 26px;text-align:center;box-shadow:12px 12px 0 var(--ouro);transform:rotate(1.4deg)}
+.letreiro::before{content:"";position:absolute;inset:8px;border:1px solid rgba(242,173,46,.45);border-radius:2px;pointer-events:none}
+.letreiro .emblema{display:block;width:min(230px,70%);height:auto;aspect-ratio:1;margin:0 auto}
+.letreiro .nomes{font-family:var(--script);font-size:clamp(26px,2.6vw,33px);color:var(--ouro2);line-height:1.2;margin-top:12px}
+.status{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:13px 10px 0;border-top:1px solid var(--linha);font-size:14.5px;font-weight:600}
+.status i{width:10px;height:10px;border-radius:50%;background:#8b8f99;flex:none}
+.status.aberto i{background:#3ddc84}
+.nota{display:flex;align-items:center;gap:16px;margin-top:38px;font-size:14.5px;color:var(--suave);line-height:1.35}
+.nota b{font-family:var(--serifa);font-size:54px;color:var(--texto);line-height:1;padding-right:16px;border-right:1px solid var(--linha)}
+.estrelas{color:var(--ouro);letter-spacing:3px}
+
+/* faixa de poste de barbearia */
+.led{height:10px;background:repeating-linear-gradient(-55deg,var(--brasa) 0 22px,var(--texto) 22px 44px,var(--ouro) 44px 66px,var(--noite) 66px 88px)}
+
+section{padding:96px 0}
+.olho{font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brasa);margin-bottom:12px;display:flex;align-items:center;gap:14px}
+.olho::before{content:"";width:46px;height:2px;background:currentColor}
+h2{font-size:clamp(36px,5vw,60px);margin-bottom:14px;text-transform:uppercase}
+.lead{color:var(--suave);max-width:580px}
+
+/* serviços: como uma tábua de preços */
+.tabela{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;align-items:start}
+.coluna h3{font-family:var(--script);font-weight:400;font-size:31px;color:var(--ouro);padding-bottom:12px;border-bottom:2px solid var(--ouro)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;border-bottom:1px solid var(--linha)}
+.item b{display:block;font-family:var(--serifa);font-size:19px;font-weight:500;line-height:1.25;text-transform:uppercase;letter-spacing:.02em}
+.item small{color:var(--suave);font-size:13px}
+.item a{flex:none;display:inline-flex;align-items:center;text-decoration:none;min-height:40px;padding:6px 12px;border-radius:var(--r);background:transparent;border:1px solid var(--borda);color:var(--texto);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .12s,color .12s}
+.item a:hover{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+
+/* conveniência: faixa dourada inteira */
+#clube{background:var(--ouro);color:var(--tinta);padding:84px 0}
+#clube :focus-visible{outline-color:var(--tinta)}
+#clube .olho{color:var(--tinta)}
+.clube{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.clube h2 em{display:block;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;line-height:1.2}
+.clube p.txt{max-width:500px;font-weight:500}
+#clube .btn{background:var(--tinta);border-color:var(--tinta);color:var(--texto);box-shadow:4px 4px 0 rgba(0,0,0,.28)}
+#clube .btn:hover{background:#000;border-color:#000;color:var(--texto);box-shadow:2px 2px 0 rgba(0,0,0,.28)}
+#clube .btn.vazado{background:transparent;color:var(--tinta);box-shadow:none}
+#clube .btn.vazado:hover{background:var(--tinta);color:var(--texto)}
+.clube ul{list-style:none;border-top:2px solid var(--tinta)}
+.clube li{display:flex;align-items:baseline;gap:18px;padding:13px 0;border-bottom:2px solid var(--tinta);font-family:var(--serifa);font-size:clamp(24px,2.6vw,33px);text-transform:uppercase;font-weight:500;line-height:1.1}
+.clube li b{font:700 13px Manrope,sans-serif;min-width:24px}
+.outlet{margin-top:52px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:26px;border-top:1px solid rgba(21,16,10,.35)}
+.outlet h3{font-size:24px;text-transform:uppercase}
+.outlet p{font-size:15.5px}
+
+/* avaliações */
+.cards{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.card{border-top:1px solid var(--linha);padding-top:22px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:-2px;width:54px;height:3px;background:var(--ouro)}
+.card blockquote{margin:14px 0 18px;font-size:19px;line-height:1.5;color:#e8dfcf}
+.card small{color:var(--suave);font-weight:600}
+
+/* onde estamos */
+#local{background:var(--painel)}
+.local{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:38px}
+.info{background:var(--noite);border:1px solid var(--linha);border-radius:var(--r);padding:30px}
+.info h3{font-size:19px;color:var(--ouro2);margin:26px 0 8px;text-transform:uppercase;letter-spacing:.08em;font-weight:500}
+.info h3:first-child{margin-top:0}
+.info dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:15.5px}
+.info dt{color:var(--suave)}
+.info dd{text-align:right;font-variant-numeric:tabular-nums}
+.info .acoes{margin-top:28px}
+.mapa{border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;min-height:340px;background:var(--painel);box-shadow:12px 12px 0 var(--ouro)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block;filter:grayscale(.55) contrast(1.05)}
+
+footer{border-top:1px solid var(--linha);padding:48px 0 104px;text-align:center;color:var(--suave);font-size:14.5px}
+footer img{width:96px;height:96px;margin:0 auto 16px;display:block}
+footer .lema{font-family:var(--script);font-size:27px;color:var(--ouro2);margin-bottom:8px}
+footer nav{justify-content:center;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+footer nav a{padding:8px 2px}
+footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--ouro2);font-weight:600}
+.previa{margin:12px auto 0;font-size:13px;max-width:560px}
+
+/* WhatsApp flutuante */
+.zap{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:58px;height:58px;display:grid;place-items:center;border-radius:12px;background:#128c4a;color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s,background .12s}
+.zap:hover{background:#0e763e;transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.zap svg{width:32px;height:32px}
+
+@media (max-width:980px){
+  header nav a:not(.btn){display:none}
+  .capa .wrap{grid-template-columns:1fr;gap:54px;padding:112px 0 66px}
+  .letreiro{width:min(400px,100% - 14px)}
+  .tabela,.cards,.local,.clube{grid-template-columns:1fr}
+  .tabela{gap:38px 0;max-width:560px}
+  .clube{gap:38px}
+  section,#clube{padding:66px 0}
+}
+@media (max-width:560px){
+  .marca img{width:44px;height:44px}
+  .marca b{font-size:21px}.marca small{display:none}
+  nav .btn{padding:8px 14px}
+  .capa .acoes .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<a class="pular" href="#servicos">Pular para os serviços</a>
+
+<header id="cabecalho">
+  <div class="wrap topo">
+    <a class="marca" href="#inicio">
+      <img src="logo.svg" alt="">
+      <span><b>EL ELYÓN</b><small>BARBEARIA &amp; CONVENIÊNCIA</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#clube">Conveniência</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#local">Onde estamos</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%20um%20hor%C3%A1rio.">WhatsApp<span class="leitor"> (abre em nova aba)</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="capa" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="onde">Av. Itajuba, 3394 · Barra Velha</p>
+      <h1>Seu estilo, seu momento, <em>sua experiência</em></h1>
+      <p class="txt">Barbearia e conveniência no mesmo lugar. Do corte e da barba à bebida gelada enquanto você espera. Chama no WhatsApp ou chega aqui na Av. Itajuba.</p>
+      <div class="acoes">
+        <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%20um%20hor%C3%A1rio.">Chamar no WhatsApp<span class="leitor"> (abre em nova aba)</span></a>
+        <a class="btn vazado" href="#clube">Ver a conveniência</a>
+      </div>
+      <div class="nota"><b>4,9</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><br>de 5 estrelas, 32 avaliações no Google</span></div>
+    </div>
+    <div class="letreiro">
+      <img class="emblema" src="logo.svg" alt="" width="230" height="230">
+      <p class="nomes">Barbearia &amp; Conveniência</p>
+      <div class="status" id="status"><i aria-hidden="true"></i><span>Segunda a sábado, das 09:00 às 20:00</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="led" aria-hidden="true"></div>
+
+<section id="servicos" aria-labelledby="t-servicos">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Na cadeira</p>
+      <h2 id="t-servicos">Serviços</h2>
+      <p class="lead">Do degradê ao social, da barba ao pezinho. Para você e para o seu filho.</p>
+    </div>
+    <div class="tabela">
+      <div class="coluna"><h3>Cabelo</h3>
+        <div class="item"><b>Corte degradê</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20degrad%C3%AA" aria-label="Chamar: Corte degradê, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Corte social</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20social" aria-label="Chamar: Corte social, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Corte infantil</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20infantil" aria-label="Chamar: Corte infantil, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Corte feminino</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20feminino" aria-label="Chamar: Corte feminino, no WhatsApp (abre em nova aba)">Chamar</a></div>
+      </div>
+      <div class="coluna"><h3>Combos</h3>
+        <div class="item"><b>Corte e barba</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20e%20barba" aria-label="Chamar: Corte e barba, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Corte e sobrancelha</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%20e%20sobrancelha" aria-label="Chamar: Corte e sobrancelha, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Corte, barba e sobrancelha</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Corte%2C%20barba%20e%20sobrancelha" aria-label="Chamar: Corte, barba e sobrancelha, no WhatsApp (abre em nova aba)">Chamar</a></div>
+      </div>
+      <div class="coluna"><h3>Barba e acabamento</h3>
+        <div class="item"><b>Barba</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Barba" aria-label="Chamar: Barba, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Pezinho</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Pezinho" aria-label="Chamar: Pezinho, no WhatsApp (abre em nova aba)">Chamar</a></div>
+        <div class="item"><b>Sobrancelha</b><a target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi%21%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20marcar%3A%20Sobrancelha" aria-label="Chamar: Sobrancelha, no WhatsApp (abre em nova aba)">Chamar</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clube" aria-labelledby="t-clube">
+  <div class="wrap">
+    <div class="clube">
+      <div>
+        <p class="olho">No mesmo lugar</p>
+        <h2 id="t-clube">Corta o cabelo e <em>já leva o resto</em></h2>
+        <p class="txt">A El Elyón também é conveniência. Toma alguma coisa enquanto espera, ou passa para garantir o gelo e o carvão do churrasco.</p>
+        <div class="acoes">
+          <a class="btn" target="_blank" rel="noopener" href="https://wa.me/5547933835556?text=Oi!%20Vi%20o%20site%20e%20queria%20saber%20se%20voc%C3%AAs%20t%C3%AAm%20um%20produto%20na%20conveni%C3%AAncia.">Perguntar se tem<span class="leitor"> (abre o WhatsApp em nova aba)</span></a>
+        </div>
+      </div>
+      <ul>
+        <li><b aria-hidden="true">01</b>Bebidas</li>
+        <li><b aria-hidden="true">02</b>Gelo</li>
+        <li><b aria-hidden="true">03</b>Carvão</li>
+        <li><b aria-hidden="true">04</b>Tabacaria</li>
+        <li><b aria-hidden="true">05</b>Mercearia</li>
+      </ul>
+    </div>
+    <div class="outlet">
+      <div>
+        <h3>Acompanhe a El Elyón</h3>
+        <p>Os cortes, os antes e depois e as novidades da casa estão no Instagram.</p>
+      </div>
+      <a class="btn vazado" target="_blank" rel="noopener" href="https://www.instagram.com/barbearia_el.elyon/">Ver no Instagram<span class="leitor"> (abre em nova aba)</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="avaliacoes" aria-labelledby="t-avaliacoes">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">4,9 no Google</p>
+      <h2 id="t-avaliacoes">Quem senta aqui, recomenda</h2>
+    </div>
+    <div class="cards">
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Não foi só um corte de cabelo, foi uma experiência diferenciada do início ao fim.”</blockquote><figcaption><small>Felipe Gomes, no Google</small></figcaption></figure>
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Lugar aconchegante e trabalho perfeito em cada detalhe. A Aline é uma profissional incrível e experiente.”</blockquote><figcaption><small>Luciana Silva, no Google</small></figcaption></figure>
+      <figure class="card"><span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span><blockquote>“Cortes perfeitos. A conveniência tem tudo que precisamos. Lugar excelente.”</blockquote><figcaption><small>Caroline Ádila, no Google</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="local" aria-labelledby="t-local">
+  <div class="wrap">
+    <div class="cab">
+      <p class="olho">Chega mais</p>
+      <h2 id="t-local">Onde estamos</h2>
+    </div>
+    <div class="local">
+      <div class="info">
+        <h3>Endereço</h3>
+        <p>Av. Itajuba, 3394, Itajuba<br>Barra Velha - SC, 88390-000</p>
+        <h3>Horários</h3>
+        <dl>
+          <dt>Segunda a sábado</dt><dd>09:00 às 20:00</dd>
+          <dt>Domingo</dt><dd>Fechado</dd>
+        </dl>
+        <h3>Contato</h3>
+        <p>(47) 93383-5556<br>@barbearia_el.elyon</p>
+        <div class="acoes">
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=-26.7086456,-48.6829391">Traçar rota<span class="leitor"> (abre em nova aba)</span></a>
+          <a class="btn vazado" target="_blank" rel="noopener" href="https://wa.me/5547933835556">WhatsApp<span class="leitor"> (abre em nova aba)</span></a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa com a localização da Barbearia El Elyón" loading="lazy" src="https://www.google.com/maps?q=-26.7086456,-48.6829391&z=17&hl=pt-BR&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.svg" alt="">
+    <p class="lema">Seu estilo, seu momento, sua experiência</p>
+    <p>Barbearia &amp; Conveniência El Elyón · Av. Itajuba, 3394, Barra Velha - SC</p>
+    <nav aria-label="Rodapé">
+      <a href="#servicos">Serviços</a><a href="#clube">Conveniência</a><a href="#avaliacoes">Avaliações</a><a href="#local">Onde estamos</a>
+    </nav>
+    <p class="previa">Versão prévia: modelo de site feito para apresentar à Barbearia El Elyón. Não é o site oficial.</p>
+  </div>
+</footer>
+
+<a class="zap" target="_blank" rel="noopener" aria-label="Mandar mensagem no WhatsApp (abre em nova aba)" href="https://wa.me/5547933835556?text=Oi!%20Vi%20o%20site%20de%20voc%C3%AAs%20e%20queria%20tirar%20uma%20d%C3%BAvida.">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+(() => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  const dia = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), hora = +p.hour;
+  const aberto = dia !== 0 && hora >= 9 && hora < 20;
+  let txt = aberto ? 'Aberto agora, até as 20:00'
+    : dia !== 0 && hora < 9 ? 'Fechado agora, abre às 09:00'
+    : dia === 6 ? 'Fechado agora, abre segunda-feira às 09:00'
+    : 'Fechado agora, abre amanhã às 09:00';
+  const s = document.getElementById('status');
+  s.classList.toggle('aberto', aberto);
+  s.querySelector('span').textContent = txt;
+  const cab = document.getElementById('cabecalho');
+  const rolar = () => cab.classList.toggle('solido', scrollY > 30);
+  addEventListener('scroll', rolar, { passive: true }); rolar();
+})();
+</script>
+</body>
+</html>
