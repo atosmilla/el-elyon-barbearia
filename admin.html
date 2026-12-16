@@ -100,7 +100,9 @@ details.cli summary{padding:13px 14px;cursor:pointer;display:flex;justify-conten
 details.cli summary::-webkit-details-marker{display:none}
 details.cli summary small{color:var(--suave);display:block;font-size:12.5px}
 details.cli .hist{padding:0 14px 14px;display:grid;gap:8px}
-.serv{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.serv{display:grid;grid-template-columns:1fr 130px auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.serv .btn.mini{min-height:46px}
+@media (max-width:600px){.serv{grid-template-columns:1fr 1fr}.serv span,.serv input{grid-column:1/-1}}
 .serv small{color:var(--suave);display:block;font-size:12.5px}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form .larga{grid-column:1/-1}
@@ -225,9 +227,10 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
 
     <div data-tela="ajustes" hidden>
       <div class="caixa">
-        <h2>Preços dos serviços</h2>
+        <h2>Cortes e preços</h2>
+        <button class="btn mini" type="button" id="addServico">+ Adicionar corte</button>
         <div id="listaServicos"></div>
-        <p class="nota">O preço muda no site na hora. Deixe em branco para aparecer “Consultar”.</p>
+        <p class="nota">Para mudar só o preço, escreva no campo. Deixe em branco para aparecer “Consultar”. Para mudar o nome, o tempo ou a categoria, toque em Editar.</p>
       </div>
       <div class="caixa">
         <h2>Demonstração</h2>
@@ -403,8 +406,43 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
   function desenharServicos() {
     $('listaServicos').innerHTML = EB.servicos().map(s => `
       <div class="serv"><span>${esc(s.nome)}<small>${s.min} min</small></span>
-      <input type="number" min="0" step="1" placeholder="Consultar" value="${s.preco ?? ''}" data-preco="${esc(s.id)}" aria-label="Preço de ${esc(s.nome)}"></div>`).join('');
+      <input type="number" min="0" step="any" placeholder="Consultar" value="${s.preco ?? ''}" data-preco="${esc(s.id)}" aria-label="Preço de ${esc(s.nome)}">
+      <button class="btn vazado mini" type="button" data-serv="editar" data-id="${esc(s.id)}" aria-label="Editar ${esc(s.nome)}">Editar</button>
+      <button class="btn perigo mini" type="button" data-serv="apagar" data-id="${esc(s.id)}" aria-label="Apagar ${esc(s.nome)}">Apagar</button></div>`).join('');
   }
+  function formServico(s) {
+    const tempos = [...new Set([15, 30, 45, 60, 90, 120, s?.min || 30])].sort((a, b) => a - b);
+    const grupos = [...new Set(EB.servicos().map(x => x.grupo))];
+    modal({
+      titulo: s ? 'Editar corte' : 'Adicionar corte', ok: s ? 'Salvar' : 'Adicionar',
+      campos: `<label class="larga">Nome<input id="sNome" maxlength="60" placeholder="Ex.: Corte navalhado" value="${esc(s?.nome)}"></label>
+        <label>Preço (R$)<input id="sPreco" type="number" min="0" step="any" placeholder="Consultar" value="${s?.preco ?? ''}"></label>
+        <label>Tempo<select id="sMin">${tempos.map(m => `<option value="${m}" ${m === (s?.min || 30) ? 'selected' : ''}>${m} min</option>`).join('')}</select></label>
+        <label class="larga">Categoria<select id="sGrupo">${grupos.map(g => `<option ${g === s?.grupo ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label>`,
+      acao: () => {
+        const nome = $('sNome').value.trim(), v = parseFloat($('sPreco').value), lista = EB.servicos();
+        if (nome.length < 2) return 'Escreva o nome do corte.';
+        if (lista.some(x => x.id !== s?.id && x.nome.toLowerCase() === nome.toLowerCase())) return 'Já existe um corte com esse nome.';
+        const dados = { nome, preco: v >= 0 ? v : null, min: +$('sMin').value, grupo: $('sGrupo').value };
+        const nova = s ? lista.map(x => x.id === s.id ? { ...x, ...dados } : x) : [...lista, { id: EB.novoId(), ...dados }];
+        if (!EB.gravar('servicos', nova)) return 'Não deu para salvar neste aparelho.';
+      }
+    });
+  }
+  $('addServico').onclick = () => formServico();
+  $('listaServicos').onclick = e => {
+    const b = e.target.closest('[data-serv]'); if (!b) return;
+    const s = EB.servicos().find(x => x.id === b.dataset.id); if (!s) return;
+    if (b.dataset.serv === 'editar') return formServico(s);
+    modal({
+      titulo: 'Apagar corte', texto: `“${s.nome}” sai do site e não dá mais para agendar. Os horários já marcados continuam na agenda.`, ok: 'Apagar',
+      acao: () => {
+        const nova = EB.servicos().filter(x => x.id !== s.id);
+        if (!nova.length) return 'Esse é o último corte. Adicione outro antes de apagar este.';
+        if (!EB.gravar('servicos', nova)) return 'Não deu para salvar neste aparelho.';
+      }
+    });
+  };
   $('listaServicos').onchange = e => {
     const id = e.target.dataset.preco; if (!id) return;
     const v = parseFloat(e.target.value);
