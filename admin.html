@@ -258,6 +258,7 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
         <p class="nota" style="margin-top:0">É só tocar no que quer mudar e escrever. Salva sozinho. Preço em branco aparece como “Consultar”.</p>
         <p class="erroCorte" id="lErro" role="alert"></p>
         <div id="listaServicos"></div>
+        <button class="btn vazado mini" type="button" id="restaurar" style="margin-top:18px">Trazer de volta os cortes de exemplo</button>
       </div>
       <div class="salvo" role="status" id="salvo"></div>
     </div>
@@ -533,6 +534,17 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
       [...$('listaServicos').querySelectorAll('[data-id]')].find(l => l.dataset.id === id)?.querySelector(`[data-campo="${campo}"]`)?.focus();
     }
     avisar('Salvo');
+  };
+
+  // Só acrescenta os que estão faltando: o que a pessoa criou ou editou não é mexido.
+  $('restaurar').onclick = async () => {
+    $('lErro').textContent = '';
+    const atuais = EB.servicos();
+    const faltam = EB.SERVICOS_PADRAO.filter(p => !atuais.some(x => x.id === p.id || x.nome.toLowerCase() === p.nome.toLowerCase()));
+    if (!faltam.length) return avisar('Os cortes de exemplo já estão todos aí');
+    if (!await EB.gravar('servicos', [...atuais, ...faltam])) return $('lErro').textContent = 'Não deu para salvar. Tente de novo.';
+    desenharServicos();
+    avisar(faltam.length > 1 ? `${faltam.length} cortes voltaram` : '1 corte voltou');
   };
 
   $('listaServicos').onclick = e => {
