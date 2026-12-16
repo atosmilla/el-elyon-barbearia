@@ -258,7 +258,10 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
         <p class="nota" style="margin-top:0">É só tocar no que quer mudar e escrever. Salva sozinho. Preço em branco aparece como “Consultar”.</p>
         <p class="erroCorte" id="lErro" role="alert"></p>
         <div id="listaServicos"></div>
-        <button class="btn vazado mini" type="button" id="restaurar" style="margin-top:18px">Trazer de volta os cortes de exemplo</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
+          <button class="btn perigo mini" type="button" id="removerExemplos">Remover os cortes de exemplo</button>
+          <button class="btn vazado mini" type="button" id="restaurar">Trazer de volta os cortes de exemplo</button>
+        </div>
       </div>
       <div class="salvo" role="status" id="salvo"></div>
     </div>
@@ -397,6 +400,7 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
   /* marcar pelo balcão */
   $('novo').onclick = () => {
     const servs = EB.servicos();
+    if (!servs.length) return modal({ titulo: 'Nenhum corte cadastrado', texto: 'Adicione um corte na aba Cortes e preços para poder marcar horário.', ok: 'Entendi', acao: () => {} });
     modal({
       titulo: 'Marcar horário', ok: 'Marcar',
       campos: `<label class="larga">Cliente<input id="mNome" maxlength="60"></label>
@@ -547,6 +551,21 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
     avisar(faltam.length > 1 ? `${faltam.length} cortes voltaram` : '1 corte voltou');
   };
 
+  $('removerExemplos').onclick = () => {
+    $('lErro').textContent = '';
+    const ehExemplo = s => EB.SERVICOS_PADRAO.some(p => p.id === s.id);
+    const n = EB.servicos().filter(ehExemplo).length;
+    if (!n) return avisar('Não tem nenhum corte de exemplo aí');
+    modal({
+      titulo: 'Remover os cortes de exemplo', ok: 'Remover',
+      texto: `${n > 1 ? `Saem os ${n} cortes de exemplo, com` : 'Sai 1 corte de exemplo, com'} o que você tiver mudado neles. Os cortes que você criou continuam. Dá para trazer os exemplos de volta depois.`,
+      acao: () => {
+        if (!EB.gravar('servicos', EB.servicos().filter(s => !ehExemplo(s)))) return 'Não deu para salvar.';
+        avisar(n > 1 ? `${n} cortes removidos` : '1 corte removido');
+      }
+    });
+  };
+
   $('listaServicos').onclick = e => {
     if (!e.target.closest('[data-apagar]')) return;
     const s = EB.servicos().find(x => x.id === e.target.closest('[data-id]').dataset.id);
@@ -554,7 +573,6 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
       titulo: 'Apagar corte', texto: `“${s.nome}” sai do site e não dá mais para agendar. Os horários já marcados continuam na agenda.`, ok: 'Apagar',
       acao: () => {
         const nova = EB.servicos().filter(x => x.id !== s.id);
-        if (!nova.length) return 'Esse é o último corte. Adicione outro antes de apagar este.';
         if (!EB.gravar('servicos', nova)) return 'Não deu para salvar neste aparelho.';
       }
     });

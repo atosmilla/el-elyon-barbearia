@@ -410,9 +410,13 @@ footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--our
   }
 
   function desenharServicos() {
+    if (!servicos.length) {
+      $('opcoes').innerHTML = $('tabela').innerHTML = '<p class="lead">Os cortes estão sendo atualizados. Chama a gente no WhatsApp para marcar.</p>';
+      return;
+    }
     $('opcoes').innerHTML = grupos().map(g => `<h4 class="grupo">${esc(g)}</h4>` +
       servicos.filter(s => s.grupo === g).map(s => `
-        <button type="button" class="op" data-id="${esc(s.id)}" aria-pressed="${s.id === sel.servico.id}">
+        <button type="button" class="op" data-id="${esc(s.id)}" aria-pressed="${s.id === sel.servico?.id}">
           <span><b>${esc(s.nome)}</b><small>${s.min} min</small></span><span class="preco">${preco(s)}</span>
         </button>`).join('')).join('');
     $('tabela').innerHTML = grupos().map(g => `<div class="coluna"><h3>${esc(g)}</h3>${
@@ -433,7 +437,7 @@ footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--our
   // Só redesenha quando algo mudou, para não tirar o foco de quem navega pelo teclado.
   let horasAntes = '';
   function desenharHoras() {
-    const hs = EB.horarios(sel.data, sel.servico.min);
+    const hs = sel.servico ? EB.horarios(sel.data, sel.servico.min) : [];
     if (!hs.some(h => h.hora === sel.hora && h.estado === 'livre')) sel.hora = null;
     const chave = sel.data + JSON.stringify(hs);
     if (chave !== horasAntes) {
@@ -443,7 +447,7 @@ footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--our
         <button type="button" class="hora" data-h="${h.hora}" ${h.estado === 'livre' ? '' : 'disabled'}>${h.hora}</button>`).join('');
       if (focado) ($('horas').querySelector(`[data-h="${focado}"]:not(:disabled)`) ||
         $('horas').querySelector('button:not(:disabled)'))?.focus({ preventScroll: true });
-      $('semHoras').textContent = hs.some(h => h.estado === 'livre') ? '' : 'Não tem mais horário livre nesse dia. Escolha outro dia.';
+      $('semHoras').textContent = !sel.servico || hs.some(h => h.estado === 'livre') ? '' : 'Não tem mais horário livre nesse dia. Escolha outro dia.';
     }
     marcar($('horas'), 'h', sel.hora);
     resumo();
@@ -538,7 +542,7 @@ footer a.painel{display:inline-block;margin-top:12px;padding:8px;color:var(--our
   setInterval(() => { status(); desenharHoras(); }, 60000);
   addEventListener('storage', () => {
     servicos = EB.servicos();
-    sel.servico = servicos.find(s => s.id === sel.servico.id) || servicos[0];
+    sel.servico = servicos.find(s => s.id === sel.servico?.id) || servicos[0];
     desenharServicos(); desenharHoras();
   });
 
