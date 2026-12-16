@@ -100,10 +100,23 @@ details.cli summary{padding:13px 14px;cursor:pointer;display:flex;justify-conten
 details.cli summary::-webkit-details-marker{display:none}
 details.cli summary small{color:var(--suave);display:block;font-size:12.5px}
 details.cli .hist{padding:0 14px 14px;display:grid;gap:8px}
-.serv{display:grid;grid-template-columns:1fr 130px auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
+.cat{font-size:15px;color:var(--ouro2);margin:24px 0 4px;font-weight:600;letter-spacing:.04em}
+.serv{display:grid;grid-template-columns:minmax(0,1fr) 130px 110px 185px auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linha)}
 .serv .btn.mini{min-height:46px}
-@media (max-width:600px){.serv{grid-template-columns:1fr 1fr}.serv span,.serv input{grid-column:1/-1}}
-.serv small{color:var(--suave);display:block;font-size:12.5px}
+.reais{position:relative;display:block}
+.reais::before{content:"R$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--suave);font-weight:600;pointer-events:none}
+.reais input{padding-left:42px}
+.novoCorte{display:grid;grid-template-columns:minmax(0,1fr) 130px 110px 185px auto;gap:8px;align-items:end}
+.novoCorte .btn{min-height:46px}
+.erroCorte{color:var(--vermelho);font-size:13.5px}
+.erroCorte:not(:empty){margin-top:10px}
+.salvo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;pointer-events:none}
+.salvo span{display:block;padding:10px 18px;border-radius:6px;background:var(--verde);color:#06140d;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+@media (max-width:860px){
+  .serv,.novoCorte{grid-template-columns:1fr 1fr}
+  .serv .nomeC,.novoCorte .larga{grid-column:1/-1}
+  .serv{padding:16px 0}
+}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .form .larga{grid-column:1/-1}
 .nota{color:var(--suave);font-size:12.5px;margin-top:12px}
@@ -154,10 +167,11 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
       </div>
       <nav class="abas" id="abas" aria-label="Seções do painel">
         <button data-aba="agenda" class="ativa" aria-current="page">Agenda</button>
+        <button data-aba="cortes">Cortes e preços</button>
         <button data-aba="pedidos">Todos os pedidos</button>
         <button data-aba="clientes">Clientes</button>
         <button data-aba="financeiro">Financeiro</button>
-        <button data-aba="ajustes">Preços e ajustes</button>
+        <button data-aba="ajustes">Ajustes</button>
       </nav>
     </div>
   </div>
@@ -225,13 +239,28 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
       </div>
     </div>
 
-    <div data-tela="ajustes" hidden>
+    <div data-tela="cortes" hidden>
       <div class="caixa">
-        <h2>Cortes e preços</h2>
-        <button class="btn mini" type="button" id="addServico">+ Adicionar corte</button>
-        <div id="listaServicos"></div>
-        <p class="nota">Para mudar só o preço, escreva no campo. Deixe em branco para aparecer “Consultar”. Para mudar o nome, o tempo ou a categoria, toque em Editar.</p>
+        <h2>Adicionar um corte</h2>
+        <form class="novoCorte" id="formCorte" novalidate>
+          <label class="larga">Nome do corte<input id="cNome" maxlength="60" placeholder="Ex.: Corte navalhado" autocomplete="off"></label>
+          <label>Preço (R$)<input id="cPreco" inputmode="decimal" placeholder="35" autocomplete="off"></label>
+          <label>Tempo<select id="cMin"></select></label>
+          <label>Categoria<select id="cGrupo"></select></label>
+          <button class="btn">Adicionar</button>
+        </form>
+        <p class="erroCorte" id="cErro" role="alert"></p>
       </div>
+      <div class="caixa">
+        <h2>Seus cortes</h2>
+        <p class="nota" style="margin-top:0">É só tocar no que quer mudar e escrever. Salva sozinho. Preço em branco aparece como “Consultar”.</p>
+        <p class="erroCorte" id="lErro" role="alert"></p>
+        <div id="listaServicos"></div>
+      </div>
+      <div class="salvo" role="status" id="salvo"></div>
+    </div>
+
+    <div data-tela="ajustes" hidden>
       <div class="caixa">
         <h2>Demonstração</h2>
         <p style="color:var(--suave);font-size:14px;margin-bottom:14px">Para mostrar o painel funcionando, preencha com clientes e horários de exemplo (inventados). Depois é só limpar.</p>
@@ -403,37 +432,82 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
     $('gastoDesc').value = ''; $('gastoValor').value = ''; desenhar();
   };
 
+  const CATS = ['Cabelo', 'Combos', 'Barba e acabamento', 'Outros'];
+  const categorias = () => [...new Set([...EB.servicos().map(s => s.grupo), ...CATS])];
+  const opTempo = atual => [...new Set([15, 30, 45, 60, 90, 120, atual])].sort((a, b) => a - b)
+    .map(m => `<option value="${m}" ${m === atual ? 'selected' : ''}>${m} min</option>`).join('');
+  const opCat = atual => categorias().map(g => `<option ${g === atual ? 'selected' : ''}>${esc(g)}</option>`).join('');
+  const precoTxt = v => v == null ? '' : String(v).replace('.', ',');
+  // Aceita "35", "35,50", "35.50" e "R$ 35". Em branco vira "Consultar"; inválido vira undefined.
+  function lerPreco(txt) {
+    const s = txt.replace(/R\$|\s/g, '').replace(',', '.');
+    if (!s) return null;
+    return /^\d+(\.\d{1,2})?$/.test(s) ? +s : undefined;
+  }
+  const nomeRepetido = (nome, id) => EB.servicos().some(x => x.id !== id && x.nome.toLowerCase() === nome.toLowerCase());
+  let tSalvo;
+  function avisar(txt) {
+    $('salvo').innerHTML = `<span>${esc(txt)}</span>`;
+    clearTimeout(tSalvo); tSalvo = setTimeout(() => $('salvo').textContent = '', 2200);
+  }
+
   function desenharServicos() {
-    $('listaServicos').innerHTML = EB.servicos().map(s => `
-      <div class="serv"><span>${esc(s.nome)}<small>${s.min} min</small></span>
-      <input type="number" min="0" step="any" placeholder="Consultar" value="${s.preco ?? ''}" data-preco="${esc(s.id)}" aria-label="Preço de ${esc(s.nome)}">
-      <button class="btn vazado mini" type="button" data-serv="editar" data-id="${esc(s.id)}" aria-label="Editar ${esc(s.nome)}">Editar</button>
-      <button class="btn perigo mini" type="button" data-serv="apagar" data-id="${esc(s.id)}" aria-label="Apagar ${esc(s.nome)}">Apagar</button></div>`).join('');
+    const lista = EB.servicos();
+    $('listaServicos').innerHTML = [...new Set(lista.map(s => s.grupo))].map(g => `<h3 class="cat">${esc(g)}</h3>` +
+      lista.filter(s => s.grupo === g).map(s => `
+      <div class="serv" data-id="${esc(s.id)}">
+        <input class="nomeC" data-campo="nome" maxlength="60" value="${esc(s.nome)}" aria-label="Nome do corte ${esc(s.nome)}">
+        <span class="reais"><input data-campo="preco" inputmode="decimal" placeholder="Consultar" value="${precoTxt(s.preco)}" aria-label="Preço de ${esc(s.nome)}"></span>
+        <select data-campo="min" aria-label="Tempo de ${esc(s.nome)}">${opTempo(s.min)}</select>
+        <select data-campo="grupo" aria-label="Categoria de ${esc(s.nome)}">${opCat(s.grupo)}</select>
+        <button class="btn perigo mini" type="button" data-apagar aria-label="Apagar ${esc(s.nome)}">Apagar</button>
+      </div>`).join('')).join('');
+    const min = +$('cMin').value || 30, cat = $('cGrupo').value;
+    $('cMin').innerHTML = opTempo(min);
+    $('cGrupo').innerHTML = opCat(cat);
   }
-  function formServico(s) {
-    const tempos = [...new Set([15, 30, 45, 60, 90, 120, s?.min || 30])].sort((a, b) => a - b);
-    const grupos = [...new Set(EB.servicos().map(x => x.grupo))];
-    modal({
-      titulo: s ? 'Editar corte' : 'Adicionar corte', ok: s ? 'Salvar' : 'Adicionar',
-      campos: `<label class="larga">Nome<input id="sNome" maxlength="60" placeholder="Ex.: Corte navalhado" value="${esc(s?.nome)}"></label>
-        <label>Preço (R$)<input id="sPreco" type="number" min="0" step="any" placeholder="Consultar" value="${s?.preco ?? ''}"></label>
-        <label>Tempo<select id="sMin">${tempos.map(m => `<option value="${m}" ${m === (s?.min || 30) ? 'selected' : ''}>${m} min</option>`).join('')}</select></label>
-        <label class="larga">Categoria<select id="sGrupo">${grupos.map(g => `<option ${g === s?.grupo ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select></label>`,
-      acao: () => {
-        const nome = $('sNome').value.trim(), v = parseFloat($('sPreco').value), lista = EB.servicos();
-        if (nome.length < 2) return 'Escreva o nome do corte.';
-        if (lista.some(x => x.id !== s?.id && x.nome.toLowerCase() === nome.toLowerCase())) return 'Já existe um corte com esse nome.';
-        const dados = { nome, preco: v >= 0 ? v : null, min: +$('sMin').value, grupo: $('sGrupo').value };
-        const nova = s ? lista.map(x => x.id === s.id ? { ...x, ...dados } : x) : [...lista, { id: EB.novoId(), ...dados }];
-        if (!EB.gravar('servicos', nova)) return 'Não deu para salvar neste aparelho.';
-      }
-    });
-  }
-  $('addServico').onclick = () => formServico();
+
+  $('formCorte').onsubmit = async e => {
+    e.preventDefault(); $('cErro').textContent = '';
+    const nome = $('cNome').value.trim(), preco = lerPreco($('cPreco').value);
+    const falha = (t, campo) => { $('cErro').textContent = t; campo?.focus(); };
+    if (nome.length < 2) return falha('Escreva o nome do corte.', $('cNome'));
+    if (nomeRepetido(nome)) return falha('Já existe um corte com esse nome.', $('cNome'));
+    if (preco === undefined) return falha('Escreva o preço só com números, por exemplo 35 ou 35,50.', $('cPreco'));
+    if (!await EB.gravar('servicos', [...EB.servicos(), { id: EB.novoId(), nome, preco, min: +$('cMin').value, grupo: $('cGrupo').value }]))
+      return falha('Não deu para salvar. Confira a internet e tente de novo.');
+    $('cNome').value = ''; $('cPreco').value = ''; desenharServicos(); $('cNome').focus();
+    avisar(`${nome} adicionado`);
+  };
+
+  $('listaServicos').onchange = async e => {
+    const campo = e.target.dataset.campo; if (!campo) return;
+    const id = e.target.closest('[data-id]').dataset.id, s = EB.servicos().find(x => x.id === id);
+    $('lErro').textContent = '';
+    let v = e.target.value;
+    const recusa = t => { $('lErro').textContent = t; e.target.value = campo === 'preco' ? precoTxt(s.preco) : s[campo]; };
+    if (campo === 'nome') {
+      v = v.trim();
+      if (v.length < 2) return recusa('O corte precisa de um nome.');
+      if (nomeRepetido(v, id)) return recusa('Já existe um corte com esse nome.');
+    }
+    if (campo === 'preco') {
+      v = lerPreco(v);
+      if (v === undefined) return recusa('Escreva o preço só com números, por exemplo 35 ou 35,50.');
+    }
+    if (campo === 'min') v = +v;
+    if (!await EB.gravar('servicos', EB.servicos().map(x => x.id === id ? { ...x, [campo]: v } : x)))
+      return recusa('Não deu para salvar. Confira a internet e tente de novo.');
+    if (campo === 'grupo' || campo === 'nome') {
+      desenharServicos();
+      [...$('listaServicos').querySelectorAll('[data-id]')].find(l => l.dataset.id === id)?.querySelector(`[data-campo="${campo}"]`)?.focus();
+    }
+    avisar('Salvo');
+  };
+
   $('listaServicos').onclick = e => {
-    const b = e.target.closest('[data-serv]'); if (!b) return;
-    const s = EB.servicos().find(x => x.id === b.dataset.id); if (!s) return;
-    if (b.dataset.serv === 'editar') return formServico(s);
+    if (!e.target.closest('[data-apagar]')) return;
+    const s = EB.servicos().find(x => x.id === e.target.closest('[data-id]').dataset.id);
     modal({
       titulo: 'Apagar corte', texto: `“${s.nome}” sai do site e não dá mais para agendar. Os horários já marcados continuam na agenda.`, ok: 'Apagar',
       acao: () => {
@@ -442,11 +516,6 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
         if (!EB.gravar('servicos', nova)) return 'Não deu para salvar neste aparelho.';
       }
     });
-  };
-  $('listaServicos').onchange = e => {
-    const id = e.target.dataset.preco; if (!id) return;
-    const v = parseFloat(e.target.value);
-    EB.gravar('servicos', EB.servicos().map(s => s.id === id ? { ...s, preco: v >= 0 ? v : null } : s));
   };
 
   const ordem = (a, b) => (a.data + a.hora).localeCompare(b.data + b.hora);
