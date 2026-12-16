@@ -108,6 +108,7 @@ details.cli .hist{padding:0 14px 14px;display:grid;gap:8px}
 .reais input{padding-left:42px}
 .novoCorte{display:grid;grid-template-columns:minmax(0,1fr) 130px 110px 185px auto;gap:8px;align-items:end}
 .novoCorte .btn{min-height:46px}
+.novoCorte .outra{grid-column:1/-1;order:1}
 .erroCorte{color:var(--vermelho);font-size:13.5px}
 .erroCorte:not(:empty){margin-top:10px}
 .salvo{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;pointer-events:none}
@@ -247,6 +248,7 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
           <label>Preço (R$)<input id="cPreco" inputmode="decimal" placeholder="35" autocomplete="off"></label>
           <label>Tempo<select id="cMin"></select></label>
           <label>Categoria<select id="cGrupo"></select></label>
+          <label class="outra" id="cOutraCaixa" hidden>Escreva qual é<input id="cOutra" maxlength="40" placeholder="Ex.: Química" autocomplete="off"></label>
           <button class="btn">Adicionar</button>
         </form>
         <p class="erroCorte" id="cErro" role="alert"></p>
@@ -433,7 +435,14 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
   };
 
   const CATS = ['Cabelo', 'Combos', 'Barba e acabamento', 'Outros'];
-  const categorias = () => [...new Set([...EB.servicos().map(s => s.grupo), ...CATS])];
+  // "Outros" fica sempre por último: escolher essa opção abre o campo para escrever a categoria.
+  const categorias = () => [...[...new Set([...EB.servicos().map(s => s.grupo), ...CATS])].filter(g => g !== 'Outros'), 'Outros'];
+  const nomeCategoria = txt => {
+    const n = txt.trim().replace(/\s+/g, ' ');
+    return categorias().find(g => g.toLowerCase() === n.toLowerCase()) || n.charAt(0).toUpperCase() + n.slice(1);
+  };
+  function mostrarOutra() { $('cOutraCaixa').hidden = $('cGrupo').value !== 'Outros'; }
+  $('cGrupo').onchange = () => { mostrarOutra(); if (!$('cOutraCaixa').hidden) $('cOutra').focus(); };
   const opTempo = atual => [...new Set([15, 30, 45, 60, 90, 120, atual])].sort((a, b) => a - b)
     .map(m => `<option value="${m}" ${m === atual ? 'selected' : ''}>${m} min</option>`).join('');
   const opCat = atual => categorias().map(g => `<option ${g === atual ? 'selected' : ''}>${esc(g)}</option>`).join('');
@@ -465,6 +474,7 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
     const min = +$('cMin').value || 30, cat = $('cGrupo').value;
     $('cMin').innerHTML = opTempo(min);
     $('cGrupo').innerHTML = opCat(cat);
+    mostrarOutra();
   }
 
   $('formCorte').onsubmit = async e => {
@@ -474,9 +484,15 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
     if (nome.length < 2) return falha('Escreva o nome do corte.', $('cNome'));
     if (nomeRepetido(nome)) return falha('Já existe um corte com esse nome.', $('cNome'));
     if (preco === undefined) return falha('Escreva o preço só com números, por exemplo 35 ou 35,50.', $('cPreco'));
-    if (!await EB.gravar('servicos', [...EB.servicos(), { id: EB.novoId(), nome, preco, min: +$('cMin').value, grupo: $('cGrupo').value }]))
+    let grupo = $('cGrupo').value;
+    if (grupo === 'Outros') {
+      if ($('cOutra').value.trim().length < 2) return falha('Escreva qual é a categoria.', $('cOutra'));
+      grupo = nomeCategoria($('cOutra').value);
+    }
+    if (!await EB.gravar('servicos', [...EB.servicos(), { id: EB.novoId(), nome, preco, min: +$('cMin').value, grupo }]))
       return falha('Não deu para salvar. Confira a internet e tente de novo.');
-    $('cNome').value = ''; $('cPreco').value = ''; desenharServicos(); $('cNome').focus();
+    $('cNome').value = ''; $('cPreco').value = ''; $('cOutra').value = ''; desenharServicos();
+    $('cGrupo').value = grupo; mostrarOutra(); $('cNome').focus();
     avisar(`${nome} adicionado`);
   };
 
@@ -496,6 +512,20 @@ dialog .erro{color:var(--vermelho);font-size:13px;margin:12px 0 0}
       if (v === undefined) return recusa('Escreva o preço só com números, por exemplo 35 ou 35,50.');
     }
     if (campo === 'min') v = +v;
+    if (campo === 'grupo' && v === 'Outros') {
+      e.target.value = s.grupo; // se a pessoa voltar sem escrever, continua na categoria de antes
+      modal({
+        titulo: 'Qual é a categoria?', ok: 'Salvar',
+        campos: `<label class="larga">Escreva qual é<input id="mCat" maxlength="40" placeholder="Ex.: Química" autocomplete="off"></label>`,
+        acao: () => {
+          if ($('mCat').value.trim().length < 2) return 'Escreva qual é a categoria.';
+          const grupo = nomeCategoria($('mCat').value);
+          if (!EB.gravar('servicos', EB.servicos().map(x => x.id === id ? { ...x, grupo } : x))) return 'Não deu para salvar.';
+          avisar('Salvo');
+        }
+      });
+      return;
+    }
     if (!await EB.gravar('servicos', EB.servicos().map(x => x.id === id ? { ...x, [campo]: v } : x)))
       return recusa('Não deu para salvar. Confira a internet e tente de novo.');
     if (campo === 'grupo' || campo === 'nome') {
